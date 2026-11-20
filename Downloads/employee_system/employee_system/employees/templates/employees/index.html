@@ -1,0 +1,191 @@
+{% load static humanize %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employees · Roster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'employees/css/style.css' %}">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="side">
+    <div class="brand"><span class="brand-mark">R</span><span class="brand-name">Roster</span></div>
+
+    <p class="side-title">Departments</p>
+    <div class="dept-list" id="deptList">
+      <button type="button" class="dept-link is-active" data-dept="">
+        <span>All departments</span><span class="dept-count">{{ headcount }}</span>
+      </button>
+      {% for d in departments %}
+      <button type="button" class="dept-link" data-dept="{{ d.name }}">
+        <span>{{ d.name }}</span><span class="dept-count">{{ d.count }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    <p class="side-foot">All salaries are in Kenyan shillings (KES).</p>
+  </aside>
+
+  <main class="main">
+    <header class="page-head">
+      <div>
+        <h1>Employees</h1>
+        <p class="lede">Add, update and review everyone on your payroll.</p>
+      </div>
+      <button type="button" class="btn btn-dark" id="addBtn">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+        Add employee
+      </button>
+    </header>
+
+    <section class="stats" aria-label="Summary">
+      <div class="stat">
+        <span class="stat-label">Headcount</span>
+        <span class="stat-value">{{ headcount }}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Total salaries</span>
+        <span class="stat-value"><small>KES</small> {{ total_salaries|floatformat:0|intcomma }}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Average salary</span>
+        <span class="stat-value"><small>KES</small> {{ average_salary|floatformat:0|intcomma }}</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Departments</span>
+        <span class="stat-value">{{ departments|length }}</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="search" id="searchInput" placeholder="Search by name or ID" autocomplete="off">
+        </label>
+        <span class="result-count" id="resultCount" aria-live="polite"></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="employeeTable">
+          <thead>
+            <tr>
+              <th data-key="name" class="sortable">Name</th>
+              <th data-key="dept" class="sortable">Department</th>
+              <th data-key="empid" class="sortable">ID</th>
+              <th data-key="salary" class="sortable num">Salary (KES)</th>
+              <th data-key="date" class="sortable">Date of employment</th>
+              <th class="actions-col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for e in employees %}
+            <tr data-name="{{ e.name }}" data-dept="{{ e.department }}" data-empid="{{ e.employee_id }}"
+                data-salary="{{ e.salary }}" data-date="{{ e.date_of_employment|date:'Y-m-d' }}"
+                data-edit-url="{% url 'employee_update' e.pk %}" data-delete-url="{% url 'employee_delete' e.pk %}">
+              <td>
+                <div class="person">
+                  <span class="avatar">{{ e.initials }}</span>
+                  <span class="person-name">{{ e.name }}</span>
+                </div>
+              </td>
+              <td><span class="chip">{{ e.department }}</span></td>
+              <td class="mono">{{ e.employee_id }}</td>
+              <td class="num">{{ e.salary|floatformat:2|intcomma }}</td>
+              <td>{{ e.date_of_employment|date:"j M Y" }}</td>
+              <td class="actions-col">
+                <button type="button" class="icon-btn js-edit" aria-label="Edit {{ e.name }}">
+                  <svg viewBox="0 0 20 20" width="16" height="16"><path d="M3 17l1-4 9.5-9.5a1.4 1.4 0 012 0l1 1a1.4 1.4 0 010 2L7 16l-4 1z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+                </button>
+                <button type="button" class="icon-btn js-delete" aria-label="Delete {{ e.name }}">
+                  <svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.6L14 6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <div class="empty" id="emptyState" hidden>
+          <h2 id="emptyTitle">No employees yet</h2>
+          <p id="emptyText">Add your first employee to start building the roster.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Add / edit drawer -->
+<div class="overlay" id="drawerOverlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle" role="dialog">
+  <form method="post" id="employeeForm" action="{% url 'employee_create' %}" novalidate>
+    {% csrf_token %}
+    <div class="drawer-head">
+      <h2 id="drawerTitle">Add employee</h2>
+      <button type="button" class="icon-btn js-close" aria-label="Close">
+        <svg viewBox="0 0 20 20" width="16" height="16"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="field">
+        <label for="f_name">Full name</label>
+        <input type="text" id="f_name" name="name" maxlength="120" required placeholder="e.g. Amina Wanjiru">
+      </div>
+      <div class="field">
+        <label for="f_department">Department</label>
+        <select id="f_department" name="department" required>
+          <option value="" disabled selected>Select a department</option>
+          {% for d in department_choices %}<option value="{{ d }}">{{ d }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="f_empid">Employee ID</label>
+        <input type="text" id="f_empid" name="employee_id" maxlength="30" required placeholder="e.g. EMP-0001">
+      </div>
+      <div class="field">
+        <label for="f_salary">Salary (KES)</label>
+        <input type="number" id="f_salary" name="salary" min="0" step="0.01" required placeholder="e.g. 85000">
+      </div>
+      <div class="field">
+        <label for="f_date">Date of employment</label>
+        <input type="date" id="f_date" name="date_of_employment" required>
+      </div>
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="btn btn-light js-close">Cancel</button>
+      <button type="submit" class="btn btn-dark" id="saveBtn">Save employee</button>
+    </div>
+  </form>
+</aside>
+
+<!-- Delete dialog -->
+<div class="overlay" id="deleteOverlay" hidden></div>
+<div class="dialog" id="deleteDialog" role="alertdialog" aria-hidden="true" aria-labelledby="deleteTitle">
+  <form method="post" id="deleteForm">
+    {% csrf_token %}
+    <h2 id="deleteTitle">Delete employee?</h2>
+    <p id="deleteText">This permanently removes the record.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-light js-close-delete">Keep employee</button>
+      <button type="submit" class="btn btn-dark">Delete employee</button>
+    </div>
+  </form>
+</div>
+
+<!-- Messages -->
+<div class="toasts" id="toasts">
+  {% for m in messages %}
+  <div class="toast {{ m.tags }}" role="status">{{ m }}</div>
+  {% endfor %}
+</div>
+
+<script src="{% static 'employees/js/app.js' %}"></script>
+</body>
+</html>
