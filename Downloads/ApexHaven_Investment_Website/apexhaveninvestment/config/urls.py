@@ -1,0 +1,4 @@
+from django.contrib import admin
+from django.urls import path
+from core import views
+urlpatterns=[path("admin/",admin.site.urls),path("",views.home,name="home"),path("properties/",views.properties,name="properties"),path("properties/<slug:slug>/",views.property_detail,name="property_detail"),path("about/",views.about,name="about"),path("services/",views.services,name="services"),path("contact/",views.contact,name="contact"),path("robots.txt",views.robots,name="robots")]
