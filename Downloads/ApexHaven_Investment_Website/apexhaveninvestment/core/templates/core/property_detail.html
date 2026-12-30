@@ -1,1 +1,33 @@
-{% extends "core/base.html" %}{% load static %}{% block title %}{{ item.title }} | ApexHaven Investment{% endblock %}{% block content %}<section class="page-hero"><div class="container"><div class="kicker">{{ item.status }} · {{ item.category }}</div><h1>{{ item.title }}</h1><p>{{ item.location }}</p></div></section><section class="section"><div class="container split"><div class="editorial-image">{% if item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.title }}">{% else %}<img src="{% static 'core/images/villa2.png' %}" alt="{{ item.title }}">{% endif %}</div><div><div class="kicker">Property overview</div><h2>{{ item.title }}</h2><p class="section-intro">{{ item.description|default:item.summary|default:"Contact our team for more information about this property." }}</p><div class="checks"><div class="check"><b>✦</b>{{ item.location }}</div><div class="check"><b>✦</b>{{ item.category }}</div>{% if item.bedrooms %}<div class="check"><b>✦</b>{{ item.bedrooms }} bedrooms</div>{% endif %}{% if item.bathrooms %}<div class="check"><b>✦</b>{{ item.bathrooms }} bathrooms</div>{% endif %}{% if item.area %}<div class="check"><b>✦</b>{{ item.area }}</div>{% endif %}</div><h3 class="price">{% if item.price %}KES {{ item.price|floatformat:0 }}{% else %}Price on request{% endif %}</h3><a class="btn" href="{% url 'contact' %}?interest={{ item.title|urlencode }}">ENQUIRE ABOUT THIS PROPERTY ↗</a></div></div></section>{% endblock %}
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}{{ item.title }} | ApexHaven Investment{% endblock %}
+{% block extra_css %}{% include "core/theme.html" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+ <div class="container reveal">
+  <div class="kicker">{{ item.status }} · {{ item.category }}</div>
+  <h1>{{ item.title }}</h1>
+  <p>{{ item.location }}</p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container two">
+  <div class="photo reveal">
+   <img src="{% if item.image_url %}{{ item.image_url }}{% else %}{% static 'core/images/villa2.png' %}{% endif %}" alt="{{ item.title }}">
+  </div>
+  <div class="panel reveal">
+   <div class="kicker">Property overview</div>
+   <p class="price">{% if item.price %}KES {{ item.price|floatformat:"0g" }}{% else %}Price on request{% endif %}</p>
+   <p class="section-intro">{{ item.description|default:item.summary|default:"Contact our team for more information about this property." }}</p>
+   <div class="detail-line"><b>Location:</b> {{ item.location }}</div>
+   <div class="detail-line"><b>Type:</b> {{ item.category }}</div>
+   {% if item.bedrooms %}<div class="detail-line"><b>Bedrooms:</b> {{ item.bedrooms }}</div>{% endif %}
+   {% if item.bathrooms %}<div class="detail-line"><b>Bathrooms:</b> {{ item.bathrooms }}</div>{% endif %}
+   {% if item.area %}<div class="detail-line"><b>Area:</b> {{ item.area }}</div>{% endif %}
+   <a class="btn" href="{% url 'contact' %}?interest={{ item.title|urlencode }}">Enquire about this property ↗</a>
+  </div>
+ </div>
+</section>
+{% endblock %}

@@ -1,4 +1,3 @@
-
 {% extends "core/base.html" %}
 {% load static %}
 
@@ -6,1931 +5,542 @@
 
 {% block extra_css %}
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Franklin:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-:root{
- --field:#30371d;
- --deep:#202615;
- --deep2:#171d12;
- --cream:#f3eddf;
- --sand:#eee5d2;
- --gold:#c9ad70;
- --gold-light:#dfc58a;
- --ink:#292d1c;
- --muted:#c7c4ad;
- --line:rgba(201,173,112,.35);
- --serif:'Libre Caslon Display',Georgia,serif;
- --sans:'Libre Franklin',Arial,sans-serif;
- --space:clamp(4rem,7vw,7rem);
-}
+:root{--deep:#17231d;--cream:#fbfaf6;--sand:#f4f2eb;--gold:#b99a5d;--gold-light:#ddc58f;--ink:#202820;--line:rgba(185,154,93,.32);--serif:'Libre Caslon Display',Georgia,serif;--sans:'Libre Franklin',Arial,sans-serif;--pad:clamp(3rem,7vw,7rem)}
+html.lenis{scroll-behavior:auto}
+body.home{background:var(--deep);font-family:var(--sans)}
+.home .header,.home .header:not(.is-scrolled),.home .header.is-scrolled{background:var(--deep)}
+.home .wrap{width:min(92%,1440px);margin-inline:auto}
 
-html{scroll-behavior:smooth}
-body{
- margin:0;
- background:var(--deep);
- color:var(--cream);
- font-family:var(--sans);
- font-weight:300;
- line-height:1.65;
-}
-body,html{max-width:100%;overflow-x:clip}
-.home main{overflow:clip}
-.home h1,.home h2,.home h3{
- font-family:var(--serif);
- font-weight:400;
- letter-spacing:-.025em;
- line-height:1.02;
- margin:0;
-}
-.home h1{font-size:clamp(4rem,8vw,8.2rem)}
-.home h2{font-size:clamp(2.7rem,5vw,5rem)}
-.home h3{font-size:clamp(1.3rem,2vw,1.8rem)}
-.home p{margin:.8rem 0 0;color:var(--muted)}
-.home a{text-decoration:none}
-.home img{max-width:100%}
-.wrap{
- width:min(90%,1440px);
- margin-inline:auto;
-}
-.kicker{
- display:block;
- margin-bottom:1rem;
- color:var(--gold-light);
- font-size:.62rem;
- font-weight:600;
- letter-spacing:.21em;
- text-transform:uppercase;
-}
+/* Headings take the colour of their section, so they stay readable */
+.home main h1,.home main h2,.home main h3{margin:0;color:inherit;font-family:var(--serif);font-weight:400;line-height:1.05}
+.home main h2{font-size:clamp(2.3rem,5vw,5rem)}
+.home main p{margin:.8rem 0 0}
+.dark{background:var(--deep);color:var(--cream)}
+.light{background:var(--sand);color:var(--ink)}
+.white{background:#fff;color:var(--ink)}
+.dark p{color:#d8ded5}
+.light p{color:#535c50}
+.pad{padding-block:var(--pad)}
+.kicker{display:block;margin-bottom:1rem;color:var(--gold-light);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.light .kicker,.white .kicker{color:#7b6434}
 .gold{color:var(--gold-light)}
-.eyebrow{
- font-size:.66rem;
- letter-spacing:.15em;
- text-transform:uppercase;
-}
-.btn-gold,.btn-outline{
- display:inline-flex;
- align-items:center;
- justify-content:space-between;
- gap:2rem;
- padding:.85rem 1.15rem;
- border:1px solid var(--gold);
- color:var(--cream);
- background:transparent;
- font:500 .65rem var(--sans);
- letter-spacing:.12em;
- text-transform:uppercase;
- transition:.35s ease;
-}
-.btn-gold{background:var(--gold);color:var(--deep)}
-.btn-gold:hover{background:var(--cream);border-color:var(--cream)}
-.btn-outline:hover{background:var(--gold);color:var(--deep)}
-.arrow{font-size:1.1rem;transition:transform .3s}
-.btn-gold:hover .arrow,.btn-outline:hover .arrow{transform:translateX(4px)}
-.section-pad{padding-block:var(--space)}
-/* HEADER */
-.home .header{
- background:transparent;
- border-bottom:1px solid rgba(255,255,255,.08);
- transition:background .4s,border-color .4s,backdrop-filter .4s;
-}
-.home .header.is-scrolled{
- background:rgba(32,38,21,.96);
- backdrop-filter:blur(15px);
- border-color:var(--line);
-}
-.home .header .logo{color:var(--cream)}
-.home .header .cta .nav-link{
- border-radius:30px;
- background:var(--gold);
- color:var(--deep);
-}
-.home .header .nav-link{transition:.3s}
-.home .header .nav-link:hover{color:var(--gold-light)}
-/* HERO */
-.hero{
- position:relative;
- min-height:min(780px,95svh);
- height:clamp(650px,88svh,900px);
- margin-top:calc(-1 * var(--header-height,80px));
- display:flex;
- align-items:center;
- isolation:isolate;
- overflow:hidden;
- background:var(--deep);
-}
-.hero-media{
- position:absolute;
- z-index:-2;
- inset:0;
- width:100%;
- height:100%;
- object-fit:cover;
- object-position:center 52%;
-}
-.hero:after{
- content:"";
- position:absolute;
- z-index:-1;
- inset:0;
- background:
- linear-gradient(90deg,rgba(15,20,12,.86) 0%,rgba(15,20,12,.62) 31%,rgba(15,20,12,.08) 75%),
- linear-gradient(0deg,rgba(15,20,12,.38),transparent 45%);
-}
-.hero-content{
- width:min(90%,1440px);
- margin-inline:auto;
- padding-top:var(--header-height,80px);
- display:grid;
- grid-template-columns:minmax(0,540px) 1fr;
- align-items:center;
-}
-.hero-copy{max-width:520px}
-.hero-copy h1{
- font-size:clamp(4.4rem,8.3vw,8.3rem);
- line-height:.85;
- letter-spacing:-.045em;
-}
-.hero-copy h1 span{color:var(--gold-light)}
-.hero-copy p{
- max-width:410px;
- margin-top:1.5rem;
- color:#f1eddf;
- font-size:.91rem;
- line-height:1.85;
-}
-.hero-copy .btn-gold{margin-top:2rem}
-.hero-side-note{
- justify-self:end;
- align-self:end;
- margin-bottom:2rem;
- color:rgba(255,255,255,.8);
- font-size:.65rem;
- letter-spacing:.16em;
- text-transform:uppercase;
- writing-mode:vertical-rl;
-}
-/* STATISTICS STRIP */
-.stats-strip{
- position:relative;
- z-index:2;
- background:var(--deep);
- border-block:1px solid var(--line);
-}
-.stats{
- display:grid;
- grid-template-columns:repeat(4,1fr);
-}
-.stat{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:1rem;
- min-height:95px;
- padding:1rem;
- border-right:1px solid var(--line);
- text-align:center;
-}
+.btn-x{display:inline-flex;gap:1.5rem;align-items:center;margin-top:1.7rem;padding:.9rem 1.3rem;border:1px solid var(--gold);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn-x:hover,.btn-x.solid{background:var(--gold-light);color:var(--deep)}
+.btn-x.solid:hover{background:#fff}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:min(850px,calc(100svh - var(--header-height)));padding-block:3rem;overflow:hidden}
+.hero video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,22,17,.92),rgba(12,22,17,.68) 50%,rgba(12,22,17,.35))}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(1.5rem,5vw,6rem);align-items:center}
+.home main .hero h1{font-size:clamp(3.2rem,7vw,7.6rem);line-height:.94}
+.card-x{padding:clamp(1.25rem,2.5vw,2.2rem);background:rgba(17,29,22,.82);border:1px solid var(--line);border-top:4px solid var(--gold-light);backdrop-filter:blur(14px)}
+.home main .card-x h2{font-size:clamp(1.7rem,2.6vw,2.4rem)}
+.card-x dl{margin:1.2rem 0 0}
+.card-x dt{padding-top:.8rem;border-top:1px solid var(--line);color:var(--gold-light);font-size:.72rem}
+.card-x dd{margin:0 0 .8rem;font-size:.85rem}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3rem 1rem;padding:1.2rem .4rem;text-align:center;border-right:1px solid var(--line)}
 .stat:last-child{border:0}
-.stat-number{
- color:var(--gold);
- font:400 clamp(2.5rem,4vw,3.5rem)/1 var(--serif);
-}
-.stat p{
- max-width:150px;
- margin:0;
- color:var(--cream);
- font-size:.7rem;
- line-height:1.45;
-}
-/* FEATURED PROPERTIES */
-.featured{
- background:var(--deep);
- padding:clamp(4rem,6vw,6rem) 0;
-}
-.featured-layout{
- display:grid;
- grid-template-columns:.8fr 2.3fr;
- align-items:center;
- gap:3.5rem;
-}
-.featured-intro h2{max-width:350px}
-.featured-intro p{font-size:.85rem}
-.featured-intro .btn-outline{margin-top:1.5rem}
-.featured-display{
- min-width:0;
- display:grid;
- grid-template-columns:.8fr 1.5fr .8fr;
- align-items:center;
- gap:1rem;
-}
-.featured-photo{
- display:block;
- overflow:hidden;
- background:#353b29;
- aspect-ratio:1/1.12;
-}
-.featured-photo img{
- width:100%;
- height:100%;
- object-fit:cover;
- display:block;
- transition:transform 1s cubic-bezier(.2,.65,.25,1);
-}
-.featured-photo:hover img{transform:scale(1.06)}
-.featured-photo.main-photo{
- aspect-ratio:1/1.08;
- border:3px solid var(--cream);
- padding:3px;
-}
-.featured-photo.main-photo img{object-fit:cover}
-.featured-display .small-photo{
- aspect-ratio:1/1.08;
-}
-/* SERVICES */
-.services-section{
- background:var(--sand);
- color:var(--ink);
- padding:clamp(3.5rem,5vw,5rem) 0;
-}
-.services-layout{
- display:grid;
- grid-template-columns:.9fr 2.1fr;
- align-items:center;
- gap:3rem;
-}
-.services-intro h2{color:var(--ink)}
-.services-intro p{
- max-width:280px;
- color:#66664e;
- font-size:.84rem;
-}
-.services-intro .btn-outline{
- margin-top:1.5rem;
- color:var(--ink);
- border-color:#8e7845;
-}
-.services-intro .btn-outline:hover{
- background:var(--gold);
- color:var(--deep);
-}
-.services-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- border-top:1px solid rgba(112,94,49,.3);
- border-left:1px solid rgba(112,94,49,.3);
-}
-.service-item{
- min-height:105px;
- display:flex;
- align-items:center;
- gap:1rem;
- padding:1.2rem;
- border-right:1px solid rgba(112,94,49,.3);
- border-bottom:1px solid rgba(112,94,49,.3);
- transition:background .3s;
-}
-.service-item:hover{background:rgba(201,173,112,.14)}
-.service-icon{
- color:#ad9252;
- font-size:1.9rem;
- min-width:35px;
- font-family:var(--serif);
-}
-.service-item h3{
- color:var(--ink);
- font:400 .92rem/1.4 var(--sans);
-}
-/* SEARCH BAR */
-.search-section{
- position:relative;
- z-index:3;
- background:var(--deep2);
- padding:1.15rem 0;
- border-bottom:1px solid var(--line);
-}
-.property-search{
- display:grid;
- grid-template-columns:1.6fr 1fr 1fr 1fr auto;
- gap:.7rem;
- align-items:center;
-}
-.search-field{
- width:100%;
- min-width:0;
- height:48px;
- padding:0 1rem;
- border:1px solid rgba(201,173,112,.28);
- border-radius:0;
- outline:none;
- background:rgba(255,255,255,.035);
- color:var(--cream);
- font:400 .75rem var(--sans);
- color-scheme:dark;
-}
-.search-field:focus{border-color:var(--gold)}
-.search-field option{background:var(--deep)}
-.search-submit{
- min-height:48px;
- padding:0 1.7rem;
- border:0;
- background:var(--gold);
- color:var(--deep);
- font:600 .68rem var(--sans);
- letter-spacing:.1em;
- text-transform:uppercase;
- cursor:pointer;
- transition:.3s;
-}
-.search-submit:hover{background:var(--cream)}
-/* TRUST SECTION */
-.trust-section{
- position:relative;
- min-height:590px;
- display:flex;
- align-items:center;
- overflow:hidden;
- isolation:isolate;
- background:var(--deep);
-}
-.trust-background{
- position:absolute;
- z-index:-2;
- inset:0;
- width:100%;
- height:100%;
- object-fit:cover;
- object-position:center;
-}
-.trust-section:after{
- content:"";
- position:absolute;
- z-index:-1;
- inset:0;
- background:linear-gradient(90deg,rgba(16,21,12,.88),rgba(16,21,12,.46) 55%,rgba(16,21,12,.05));
-}
-.trust-content{
- width:min(90%,1440px);
- margin:auto;
- padding-block:5rem;
-}
-.trust-content h2{
- max-width:500px;
- font-size:clamp(3.8rem,7vw,7rem);
-}
-.trust-content h2 span{color:var(--gold-light)}
-.trust-items{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,135px));
- gap:2rem;
- margin-top:3rem;
-}
-.trust-item{
- padding-top:1rem;
- border-top:1px solid rgba(255,255,255,.55);
-}
-.trust-icon{
- display:block;
- color:var(--gold-light);
- font-size:1.8rem;
- margin-bottom:.7rem;
-}
-.trust-item h3{
- font:500 .78rem var(--sans);
- color:var(--cream);
-}
-.trust-item p{
- color:rgba(255,255,255,.8);
- font-size:.7rem;
- line-height:1.55;
-}
-/* PROPERTY COLLECTIONS */
-.gallery-chapters{
- position:relative;
- isolation:isolate;
- background:var(--deep);
-}
-.gallery-chapter{
- position:relative;
- background:var(--deep);
-}
-.gallery-chapter:nth-child(2){background:#252b1c}
-.gallery-chapter:nth-child(3){background:#1d2118}
-.gallery-pin{
- width:100%;
- min-height:100svh;
- display:flex;
- flex-direction:column;
- justify-content:center;
- gap:2.7rem;
- padding:6rem 0 4rem;
- overflow:hidden;
-}
-.gallery-head{
- width:min(90%,1440px);
- margin:auto;
- display:flex;
- justify-content:space-between;
- align-items:end;
- gap:2rem;
-}
-.gallery-head h2{max-width:700px}
-.gallery-head p{
- max-width:260px;
- color:var(--gold);
- font-size:.73rem;
- letter-spacing:.06em;
-}
-.gallery-track{
- width:100%;
- display:flex;
- align-items:center;
- gap:1.5rem;
- overflow-x:auto;
- padding:0 5vw 1rem;
- scrollbar-width:none;
- scroll-snap-type:x mandatory;
-}
-.gallery-track::-webkit-scrollbar{display:none}
-.gallery-card{
- flex:0 0 clamp(250px,24vw,350px);
- width:clamp(250px,24vw,350px);
- min-width:0;
- color:var(--cream);
- scroll-snap-align:center;
-}
-.gallery-card:nth-child(3n+2){
- flex-basis:clamp(330px,33vw,480px);
- width:clamp(330px,33vw,480px);
-}
-.gallery-photo{
- position:relative;
- display:block;
- width:100%;
- aspect-ratio:4/4.8;
- overflow:hidden;
- background:#333a29;
-}
-.gallery-card:nth-child(3n+2) .gallery-photo{aspect-ratio:4/4.5}
-.gallery-photo img{
- width:100%;
- height:100%;
- display:block;
- object-fit:cover;
- transition:transform 1s cubic-bezier(.2,.65,.25,1);
-}
-.gallery-card:hover .gallery-photo img{transform:scale(1.055)}
-.gallery-meta{
- display:flex;
- justify-content:space-between;
- align-items:baseline;
- gap:1rem;
- padding:1rem 0 .7rem;
- border-bottom:1px solid var(--line);
-}
-.gallery-meta strong{
- font:400 1.25rem/1.2 var(--serif);
-}
-.gallery-meta small{
- color:var(--gold);
- font-size:.68rem;
- white-space:nowrap;
-}
-.gallery-link{
- display:inline-block;
- margin-top:.7rem;
- color:var(--muted);
- font-size:.65rem;
-}
-.gallery-card .save{
- display:inline-block;
- margin-top:.8rem;
- border:0;
- background:none;
- color:var(--gold);
- font:500 .65rem var(--sans);
- cursor:pointer;
-}
-.gallery-card .save:hover{color:var(--cream)}
-/* PROCESS */
-.how-section{
- background:var(--sand);
- color:var(--ink);
- padding-block:var(--space);
-}
-.how-section h2{color:var(--ink)}
-.process-grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:2rem;
- margin-top:3rem;
-}
-.process-item{
- padding-top:1.3rem;
- border-top:1px solid #a58b50;
-}
-.process-number{
- display:block;
- margin-bottom:1.8rem;
- color:#9b8045;
- font:400 1.6rem var(--serif);
-}
-.process-item h3{
- color:var(--ink);
- font-size:1.55rem;
-}
-.process-item p{
- color:#66664e;
- font-size:.8rem;
-}
-/* CITIES */
-.cities-section{
- padding-block:var(--space);
- background:var(--field);
-}
-.cities-grid{
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:1rem;
- margin-top:2.5rem;
-}
-.city-link{
- padding:1.5rem 0;
- border-top:1px solid var(--line);
- color:var(--cream);
- font:400 clamp(1.5rem,2.3vw,2.3rem) var(--serif);
- transition:color .3s;
-}
-.city-link:hover{color:var(--gold-light)}
-/* SELLER SECTION */
-.seller-callout{
- display:grid;
- grid-template-columns:.85fr 1.15fr;
- align-items:stretch;
- min-height:570px;
- background:var(--deep);
-}
-.seller-copy{
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:flex-start;
- padding:clamp(3rem,7vw,7rem);
-}
-.seller-copy h2{
- font-size:clamp(3.2rem,5vw,5.5rem);
-}
-.seller-copy p{
- max-width:360px;
- font-size:.83rem;
- line-height:1.8;
-}
-.seller-copy .btn-outline{margin-top:1.7rem}
-.seller-footnote{
- margin-top:2rem;
- color:rgba(255,255,255,.45);
- font:italic .9rem var(--serif);
-}
-.seller-image{
- position:relative;
- display:block;
- min-height:450px;
- overflow:hidden;
- background:#30371d;
-}
-.seller-image img{
- display:block;
- width:100%;
- height:100%;
- min-height:450px;
- object-fit:cover;
- object-position:center;
- transition:transform 1.2s;
-}
-.seller-image:hover img{transform:scale(1.035)}
-.seller-image:after{
- content:"";
- position:absolute;
- inset:55% 0 0;
- background:linear-gradient(transparent,rgba(0,0,0,.3));
- pointer-events:none;
-}
-.seller-caption{
- position:absolute;
- z-index:2;
- left:2rem;
- right:2rem;
- bottom:1.5rem;
- display:flex;
- justify-content:space-between;
- color:white;
- font-size:.58rem;
- letter-spacing:.15em;
-}
-/* FAQ */
-.faq-section{
- background:var(--sand);
- color:var(--ink);
- padding-block:var(--space);
-}
-.faq-section h2{color:var(--ink);margin-bottom:2.5rem}
-.faq-section details{
- border-bottom:1px solid rgba(65,68,45,.22);
- padding:1.3rem 0;
-}
-.faq-section details:first-of-type{border-top:1px solid rgba(65,68,45,.22)}
-.faq-section summary{
- display:flex;
- justify-content:space-between;
- gap:1rem;
- list-style:none;
- cursor:pointer;
- color:var(--ink);
- font:400 1.35rem var(--serif);
-}
-.faq-section summary::-webkit-details-marker{display:none}
-.faq-section summary:after{
- content:"+";
- color:#9b8045;
- font-size:1.4rem;
-}
-.faq-section details[open] summary:after{content:"−"}
-.faq-section details p{
- max-width:650px;
- color:#62634e;
- font-size:.85rem;
-}
-/* PRIVATE VIEWING */
-.viewing-section{
- display:grid;
- grid-template-columns:.8fr 1.2fr;
- gap:5rem;
- align-items:start;
- background:var(--deep);
- padding-block:var(--space);
-}
-.viewing-section h2{font-size:clamp(3rem,5vw,5rem)}
-.viewing-form{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:1rem;
-}
-.viewing-form .search-field{
- height:55px;
- background:rgba(255,255,255,.035);
-}
-.viewing-form .full{grid-column:1/-1}
-.viewing-form .search-submit{
- min-height:55px;
- justify-self:start;
-}
-/* ANIMATIONS */
-.js .reveal{
- opacity:0;
- transform:translateY(25px);
- transition:opacity .8s ease,transform .9s cubic-bezier(.2,.65,.25,1);
-}
-.js .reveal.in{
- opacity:1;
- transform:translateY(0);
-}
-.js .gallery-photo img{
- opacity:0;
- transform:scale(1.06);
- transition:opacity .8s,transform 1.2s;
-}
-.js .gallery-photo.seen img{
- opacity:1;
- transform:scale(1);
-}
-/* DESKTOP SCROLL TRANSITIONS */
-@media(min-width:901px) and (prefers-reduced-motion:no-preference){
- .gallery-chapters{
-  min-height:300svh;
- }
- .gallery-chapter{
-  position:sticky;
-  top:0;
-  z-index:1;
-  height:100svh;
-  min-height:100svh;
-  overflow:hidden;
-  display:flex;
-  align-items:center;
-  box-shadow:0 -20px 60px rgba(0,0,0,.13);
- }
- .gallery-chapter:nth-child(1){z-index:1}
- .gallery-chapter:nth-child(2){z-index:2}
- .gallery-chapter:nth-child(3){z-index:3}
- .gallery-pin{height:100%;min-height:100%;padding-top:calc(var(--header-height,80px) + 2rem)}
- .gallery-track{padding-inline:8vw}
-}
-/* RESPONSIVE */
-@media(max-width:1050px){
- .featured-layout{grid-template-columns:1fr;gap:2rem}
- .featured-intro{display:flex;align-items:end;justify-content:space-between;gap:2rem}
- .featured-intro h2{max-width:430px}
- .services-layout{grid-template-columns:1fr;gap:2rem}
- .property-search{grid-template-columns:repeat(2,1fr)}
- .search-submit{grid-column:1/-1}
-}
-@media(max-width:900px){
- .hero{height:850px;min-height:100svh}
- .hero-content{grid-template-columns:1fr}
- .hero-side-note{display:none}
- .hero-copy{padding-top:2rem}
- .stats{grid-template-columns:repeat(2,1fr)}
- .stat:nth-child(2){border-right:0}
- .stat:nth-child(3){border-top:1px solid var(--line)}
- .stat:nth-child(4){border-top:1px solid var(--line);border-right:0}
- .featured-display{grid-template-columns:.75fr 1.4fr .75fr;gap:.6rem}
- .gallery-pin{min-height:0;padding:4rem 0 2rem;gap:2rem}
- .gallery-head{display:block}
- .gallery-head p{margin-top:.6rem}
- .gallery-track{padding-inline:5vw}
- .gallery-card,.gallery-card:nth-child(3n+2){
-  flex:0 0 75vw;
-  width:75vw;
- }
- .gallery-chapters{min-height:0}
- .gallery-chapter{
-  position:relative;
-  height:auto;
-  min-height:0;
-  overflow:visible;
-  display:block;
- }
- .process-grid{grid-template-columns:repeat(2,1fr)}
- .cities-grid{grid-template-columns:repeat(3,1fr)}
- .seller-callout{grid-template-columns:1fr 1fr;min-height:0}
- .seller-copy{padding:3rem 2rem}
- .seller-image,.seller-image img{min-height:420px}
- .viewing-section{grid-template-columns:1fr;gap:2rem}
-}
-@media(max-width:600px){
- .wrap{width:calc(100% - 2.5rem)}
- .hero{height:780px;min-height:100svh}
- .hero:after{
-  background:linear-gradient(0deg,rgba(15,20,12,.91),rgba(15,20,12,.4) 70%,rgba(15,20,12,.35));
- }
- .hero-content{width:calc(100% - 2.5rem)}
- .hero-copy h1{font-size:clamp(4.2rem,16vw,6rem)}
- .hero-copy p{font-size:.84rem}
- .stat{flex-direction:column;gap:.3rem;min-height:95px}
- .stat-number{font-size:2.7rem}
- .stat p{font-size:.65rem}
- .featured-intro{display:block}
- .featured-intro .btn-outline{margin-bottom:1rem}
- .featured-display{gap:.45rem}
- .featured-photo.main-photo{padding:2px}
- .services-grid{grid-template-columns:repeat(2,1fr)}
- .service-item{min-height:95px;padding:.8rem;gap:.6rem}
- .service-icon{font-size:1.5rem;min-width:25px}
- .service-item h3{font-size:.75rem}
- .property-search{grid-template-columns:1fr}
- .search-submit{grid-column:auto}
- .trust-section{min-height:650px}
- .trust-background{object-position:60% center}
- .trust-content{width:calc(100% - 2.5rem)}
- .trust-content h2{font-size:4.2rem}
- .trust-items{grid-template-columns:repeat(2,1fr);gap:1.5rem}
- .gallery-head h2{font-size:3.3rem}
- .gallery-track{padding-inline:1.25rem;gap:1rem}
- .gallery-card,.gallery-card:nth-child(3n+2){
-  flex:0 0 78vw;
-  width:78vw;
- }
- .process-grid{gap:1.5rem}
- .process-item h3{font-size:1.35rem}
- .cities-grid{grid-template-columns:repeat(2,1fr)}
- .seller-callout{grid-template-columns:1fr}
- .seller-copy{padding:3rem 1.5rem}
- .seller-copy h2{font-size:3.8rem}
- .seller-image,.seller-image img{min-height:300px;height:300px}
- .viewing-form{grid-template-columns:1fr}
- .viewing-form .full{grid-column:auto}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .js .reveal,.js .gallery-photo img{opacity:1;transform:none;transition:none}
- .gallery-chapter{position:relative!important;height:auto!important;min-height:0!important}
-}
+.stat b{color:#8a703c;font:400 clamp(2.2rem,4vw,3.5rem)/1 var(--serif)}
+.home main .stat p{max-width:150px;margin:0;font-size:.75rem;line-height:1.4}
 
-/* ARCHITECTURAL FEATURE — warm editorial palette inspired by the supplied reference */
-.architecture-section{
- background:#e9e5cf;
- color:#292d1c;
- position:relative;
- overflow:hidden;
- padding:clamp(4.5rem,8vw,8rem) 0;
-}
-.architecture-wrap{
- width:min(90%,1540px);
- margin-inline:auto;
- display:grid;
- grid-template-columns:minmax(290px,.82fr) minmax(0,1.5fr);
- align-items:center;
- gap:clamp(2.5rem,5vw,6rem);
-}
-.architecture-copy{position:relative;z-index:2;max-width:510px}
-.architecture-kicker{
- display:block;
- color:#75663b;
- font-size:.65rem;
- font-weight:600;
- letter-spacing:.22em;
- text-transform:uppercase;
- margin-bottom:1.5rem;
-}
-.architecture-copy h2{
- color:#292d1c;
- font-size:clamp(3.4rem,5.6vw,6.3rem);
- line-height:.98;
- letter-spacing:-.045em;
-}
-.architecture-copy h2 em{font-style:normal;color:#7d714b}
-.architecture-copy p{
- max-width:440px;
- color:#66664e;
- font-size:.94rem;
- line-height:1.9;
- margin-top:1.5rem;
-}
-.architecture-button{
- display:inline-flex;
- align-items:center;
- gap:2rem;
- margin-top:2rem;
- padding:1rem 1.35rem;
- background:#252b1b;
- color:#f3eddf;
- font-size:.65rem;
- font-weight:600;
- letter-spacing:.13em;
- text-transform:uppercase;
- transition:background .3s,transform .3s;
-}
-.architecture-button:hover{background:#786b43;transform:translateY(-3px)}
-.architecture-button span{font-size:1.05rem}
-.architecture-note{
- display:block;
- margin-top:2.3rem;
- color:#888267;
- font:italic 1rem var(--serif);
-}
-.architecture-visual{
- min-width:0;
- display:grid;
- grid-template-columns:1fr;
- align-items:center;
- gap:1rem;
-}
-.architecture-image-wrap{
- position:relative;
- min-height:480px;
- display:flex;
- align-items:center;
- justify-content:center;
- overflow:hidden;
-}
-.architecture-image{
- display:block;
- width:100%;
- height:clamp(440px,48vw,650px);
- object-fit:contain;
- object-position:center;
- filter:drop-shadow(0 22px 24px rgba(51,48,29,.13));
-}
-.architecture-image-caption{
- position:absolute;
- left:1rem;
- bottom:1rem;
- color:#716947;
- font-size:.58rem;
- letter-spacing:.14em;
- text-transform:uppercase;
-}
-.architecture-labels{
- display:flex;
- flex-direction:column;
- justify-content:space-around;
- gap:2.4rem;
- padding-block:2rem;
-}
-.architecture-label{
- display:grid;
- grid-template-columns:12px 1fr;
- align-items:center;
- gap:.8rem;
- position:relative;
-}
-.architecture-label:before{
- content:"";
- position:absolute;
- width:clamp(28px,3vw,55px);
- height:1px;
- background:#a69a68;
- left:-3.2rem;
- top:50%;
-}
-.architecture-dot{
- width:7px;height:7px;border-radius:50%;
- background:#8e7c45;
- box-shadow:0 0 0 4px rgba(142,124,69,.12);
-}
-.architecture-label strong{
- display:block;
- color:#333522;
- font:400 1.45rem/1.15 var(--serif);
-}
-.architecture-label small{
- display:block;
- margin-top:.25rem;
- color:#77745c;
- font-size:.65rem;
- line-height:1.5;
-}
+/* Featured and services */
+.split{display:grid;grid-template-columns:.8fr 2.2fr;gap:clamp(1.5rem,3.5vw,3.5rem);align-items:center}
+.trio{display:grid;grid-template-columns:.8fr 1.4fr .8fr;gap:clamp(.4rem,1vw,1rem);align-items:center}
+.trio a{aspect-ratio:1/1.1;overflow:hidden}
+.trio a:nth-child(2){border:3px solid var(--cream);padding:3px}
+.home main .trio img,.gallery-photo img,.seller-image img{display:block;width:100%;height:100%;object-fit:cover}
+.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.services a{display:flex;align-items:center;gap:.8rem;min-height:105px;padding:1rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s}
+.services a:hover{background:#fff}
+.services span{color:#8a703c;font-size:1.7rem}
+.home main .services h3{font:500 .85rem/1.4 var(--sans)}
 
-/* Keep the three property collections in their original horizontal-gallery layout.
-   The image movement is scroll-linked; the chapters no longer pin over one another. */
-.gallery-chapters{min-height:0!important}
-.gallery-chapter{
- position:relative!important;
- top:auto!important;
- z-index:auto!important;
- height:auto!important;
- min-height:0!important;
- overflow:visible!important;
- display:block!important;
- box-shadow:none!important;
-}
-.gallery-pin{
- height:auto!important;
- min-height:0!important;
- padding:clamp(4rem,7vw,6.5rem) 0!important;
-}
-.gallery-track{overscroll-behavior-inline:contain}
-.gallery-photo img{
- translate:0 var(--image-scroll,0px);
- will-change:translate;
-}
-.architecture-image{translate:0 var(--image-scroll,0px);will-change:translate}
+/* Search */
+.search{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr auto;gap:.7rem}
+.field-x{width:100%;min-width:0;height:50px;padding:0 .9rem;border:1px solid #c9cdc4;border-radius:0;background:#fff;color:var(--ink);font:400 .85rem var(--sans)}
+.submit-x{min-height:50px;padding:0 1.6rem;border:0;background:var(--gold-light);color:var(--deep);font:600 .75rem var(--sans);text-transform:uppercase;cursor:pointer}
 
-@media(max-width:1050px){
- .architecture-wrap{grid-template-columns:1fr;gap:2rem}
- .architecture-copy{max-width:700px}
- .architecture-visual{grid-template-columns:1fr}
- .architecture-image-wrap{min-height:380px}
- .architecture-image{height:500px}
-}
+/* Trust */
+.trust{position:relative;isolation:isolate;overflow:hidden}
+.trust>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.trust:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(16,21,12,.92),rgba(16,21,12,.55))}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.8rem,2vw,2rem);margin-top:2.5rem}
+.four>div{padding-top:1rem;border-top:1px solid var(--gold)}
+.home main .four h3{font-size:clamp(1rem,2vw,1.5rem)}
+.home main .four p{font-size:.8rem}
+
+/* Architecture */
+.arch{display:grid;grid-template-columns:.85fr 1.35fr;gap:clamp(1rem,4vw,4rem);align-items:center}
+.arch img{display:block;width:100%;max-height:690px;object-fit:contain;mix-blend-mode:multiply}
+
+/* Galleries */
+.gallery-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2rem}
+.gallery-track{display:flex;align-items:center;gap:clamp(.7rem,1.5vw,1.5rem);overflow-x:auto;padding:0 4vw 1rem;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.gallery-card{flex:0 0 clamp(165px,25vw,360px);scroll-snap-align:center}
+.gallery-card:nth-child(3n+2){flex-basis:clamp(210px,33vw,480px)}
+.gallery-photo{display:block;aspect-ratio:4/4.8;overflow:hidden}
+.gallery-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.gallery-meta strong{font:400 1.15rem/1.25 var(--serif)}
+.gallery-meta small,.gallery-link{font-size:.75rem}
+
+/* Process, cities, seller, FAQ, viewing */
+.cities{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:2rem}
+.cities a{padding:1.2rem 0;border-top:1px solid var(--line);font:400 clamp(1.3rem,2.3vw,2.3rem) var(--serif)}
+.seller{display:grid;grid-template-columns:.85fr 1.15fr}
+.seller-copy{padding:clamp(1.25rem,6vw,7rem)}
+.seller-image{display:block;position:relative;min-height:420px;overflow:hidden}
+.seller-image img{position:absolute;inset:0}
+.faq details{padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font:400 1.3rem var(--serif)}
+
+/* Seller photo: show the whole image, never crop it */
+.home main .seller{align-items:center}
+.home main .seller-image{min-height:0}
+.home main .seller-image img{position:static;width:100%;height:auto;object-fit:contain}
+
+/* Featured listings */
+.listing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.7rem,2vw,2rem);margin-top:2rem}
+.listing{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
+.listing-photo{display:block;aspect-ratio:4/3;overflow:hidden}
+.home main .listing-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.listing-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:1rem}
+.home main .listing h3{font-size:clamp(1.05rem,1.8vw,1.5rem)}
+.home main .listing p{margin:.4rem 0 0;font-size:.82rem}
+.listing .btn-x{margin-top:auto;background:transparent;color:var(--ink);font-family:var(--sans);cursor:pointer}
+.listing .listing-body p:last-of-type{margin-bottom:1rem}
+.listing .btn-x:hover{background:var(--gold-light)}
+.more{text-align:center}
+.more .btn-x{font-family:var(--sans);cursor:pointer;color:var(--deep)}
 @media(max-width:700px){
- .architecture-section{padding:4.5rem 0}
- .architecture-wrap{width:calc(100% - 2.5rem);gap:1.5rem}
- .architecture-copy h2{font-size:clamp(3.4rem,13vw,5rem)}
- .architecture-copy p{font-size:.84rem}
- .architecture-visual{grid-template-columns:1fr;gap:.2rem}
- .architecture-image-wrap{min-height:280px}
- .architecture-image{height:330px}
- .architecture-labels{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:1.2rem;
-  padding:1rem 0 0;
- }
- .architecture-label:before{display:none}
- .architecture-label strong{font-size:1.2rem}
- .architecture-label small{font-size:.6rem}
- .architecture-note{margin-top:1.5rem}
- .gallery-pin{padding:3.5rem 0 2.5rem!important}
-}
-@media(prefers-reduced-motion:reduce){
- .architecture-button{transition:none}
- .gallery-photo img,.architecture-image{translate:none!important;will-change:auto}
+ .listing-grid{grid-template-columns:1fr 1fr}
+ .listing-body{padding:.7rem}
 }
 
+/* Client reviews */
+.reviews-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,2rem);margin-top:2.5rem}
+.review{margin:0;display:flex;flex-direction:column;padding:clamp(1.4rem,2.5vw,2.2rem);background:var(--cream);color:var(--ink);border-top:4px solid var(--gold);box-shadow:0 24px 50px rgba(0,0,0,.25);transition:transform .35s}
+.review:hover{transform:translateY(-8px)}
+.review:before{content:"\201C";height:3rem;color:var(--gold);font:400 5rem/1 var(--serif)}
+.home main .review p{color:var(--ink);font:400 1.25rem/1.5 var(--serif)}
+.review footer{margin-top:auto;padding:1.5rem 0 0;background:none;color:#7b6434;font-size:.8rem;font-weight:600}
 
+/* Map and directions */
+.visit{display:grid;grid-template-columns:.8fr 1.2fr;margin-top:clamp(3rem,6vw,5rem);border:1px solid var(--line)}
+.visit-info{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(1.5rem,4vw,4rem);background:#101a15}
+.visit iframe{display:block;width:100%;height:100%;min-height:420px;border:0}
 
-/* REFINED ARCHITECTURAL PALETTE + IMAGE BLENDING */
-.architecture-section{
-  background:
-    radial-gradient(ellipse at 76% 46%, rgba(201,173,112,.12), transparent 43%),
-    linear-gradient(125deg,#e9e5cf 0%,#e8e3cc 54%,#e4dfc7 100%);
-  color:var(--ink);
-}
-.architecture-visual,
-.architecture-image-wrap{
-  background:transparent;
-  border:0;
-  box-shadow:none;
-}
-.architecture-image{
-  mix-blend-mode:multiply;
-  filter:contrast(.98) saturate(.88);
-  transform:translate3d(0,var(--image-scroll,0px),0);
-  will-change:transform;
-}
-.architecture-image-caption{z-index:2}
+/* Scroll reveals */
+.js [data-rv]{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .9s cubic-bezier(.2,.65,.25,1)}
+.js [data-rv].in{opacity:1;transform:none}
+.js .rv-img img{clip-path:inset(0 0 100% 0);transform:scale(1.1);transition:clip-path 1.1s cubic-bezier(.2,.65,.25,1),transform 1.4s cubic-bezier(.2,.65,.25,1)}
+.js .rv-img.in img{clip-path:inset(0);transform:none}
 
-/* SCROLL REVEALS */
-.js .reveal-on-scroll{
-  opacity:0;
-  transform:translate3d(0,34px,0);
-  transition:
-    opacity .85s ease,
-    transform 1s cubic-bezier(.2,.65,.25,1);
-  transition-delay:var(--reveal-delay,0ms);
-}
-.js .reveal-on-scroll.is-visible{
-  opacity:1;
-  transform:translate3d(0,0,0);
-}
-.js .gallery-photo{
-  clip-path:inset(0 0 100% 0);
-  transition:clip-path 1s cubic-bezier(.2,.65,.25,1);
-}
-.js .gallery-photo.seen{clip-path:inset(0 0 0 0)}
-.js .gallery-photo img{
-  transform:scale(1.075) translate3d(0,var(--image-scroll,0px),0);
-  transition:transform 1.35s cubic-bezier(.2,.65,.25,1),opacity .8s ease;
-}
-.js .gallery-photo.seen img{
-  transform:scale(1) translate3d(0,var(--image-scroll,0px),0);
-}
-.gallery-track{
-  scroll-behavior:smooth;
-  -webkit-overflow-scrolling:touch;
-  overscroll-behavior-x:contain;
-}
-.gallery-card{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.65,.25,1)}
-.js .gallery-card.reveal-on-scroll{transform:translate3d(0,28px,0)}
-.js .gallery-card.reveal-on-scroll.is-visible{transform:translate3d(0,0,0)}
-@media(prefers-reduced-motion:reduce){
-  .js .reveal-on-scroll,.js .gallery-card.reveal-on-scroll{
-    opacity:1;transform:none;transition:none;
-  }
-  .js .gallery-photo{clip-path:none;transition:none}
-  .js .gallery-photo img{transform:none!important;transition:none}
-  .architecture-image{transform:none!important;will-change:auto}
-}
-
-
-/* FINAL ARCHITECTURAL COMPOSITION — blend the illustration into the editorial panel */
-.architecture-section{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 78% 48%, rgba(255,255,255,.42) 0%, rgba(255,255,255,0) 42%),
-    radial-gradient(ellipse at 18% 80%, rgba(201,173,112,.10) 0%, transparent 42%),
-    linear-gradient(112deg,#ece9d7 0%,#e9e6d3 52%,#e5e2ce 100%);
-}
-.architecture-section:before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:0;
-  pointer-events:none;
-  opacity:.22;
-  background-image:
-    linear-gradient(rgba(91,86,61,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(91,86,61,.045) 1px,transparent 1px);
-  background-size:44px 44px;
-  mask-image:linear-gradient(90deg,transparent 0%,#000 48%,#000 100%);
-}
-.architecture-wrap{
-  position:relative;
-  z-index:1;
-  width:min(90%,1540px);
-  grid-template-columns:minmax(300px,.88fr) minmax(0,1.35fr);
-  gap:clamp(1.5rem,3.5vw,4.5rem);
-}
-.architecture-copy{
-  max-width:560px;
-  padding-block:1rem;
-}
-.architecture-copy h2{
-  font-size:clamp(3.5rem,6vw,6.8rem);
-  line-height:.91;
-  letter-spacing:-.052em;
-}
-.architecture-copy h2 em{color:#81764f}
-.architecture-copy p{
-  max-width:430px;
-  color:#66664e;
-  font-size:clamp(.85rem,.95vw,1rem);
-}
-.architecture-visual{
-  position:relative;
-  min-width:0;
-  align-self:stretch;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-.architecture-image-wrap{
-  position:relative;
-  width:112%;
-  min-height:clamp(460px,48vw,690px);
-  margin-left:-5%;
-  overflow:visible;
-  isolation:isolate;
-}
-.architecture-image{
-  position:relative;
-  z-index:0;
-  width:100%;
-  height:clamp(460px,48vw,690px);
-  object-fit:contain;
-  object-position:center;
-  mix-blend-mode:multiply;
-  opacity:.88;
-  filter:contrast(.91) saturate(.72) sepia(.08);
-  transform:translate3d(0,var(--image-scroll,0px),0) scale(1.015);
-  transform-origin:center;
-  transition:transform .22s ease-out,opacity .5s ease;
-  -webkit-mask-image:radial-gradient(ellipse 76% 78% at 50% 49%,#000 48%,rgba(0,0,0,.94) 68%,transparent 100%);
-  mask-image:radial-gradient(ellipse 76% 78% at 50% 49%,#000 48%,rgba(0,0,0,.94) 68%,transparent 100%);
-}
-.architecture-image-caption{
-  left:4%;
-  bottom:5%;
-  color:#777052;
-  font-size:.58rem;
-  letter-spacing:.16em;
-}
-.architecture-note{
-  color:#837a5c;
-  font-size:1.05rem;
-}
-.architecture-button{
-  box-shadow:0 8px 22px rgba(37,43,27,.10);
-}
-.architecture-button:hover{
-  box-shadow:0 12px 28px rgba(37,43,27,.16);
-}
-
-/* Scroll reveals: content enters gently; image motion remains restrained. */
-.js .reveal-on-scroll{
-  opacity:0;
-  transform:translate3d(0,30px,0);
-  transition:
-    opacity .8s ease,
-    transform .9s cubic-bezier(.2,.65,.25,1);
-  transition-delay:var(--reveal-delay,0ms);
-}
-.js .reveal-on-scroll.is-visible{
-  opacity:1;
-  transform:translate3d(0,0,0);
-}
-.js .architecture-visual.reveal-on-scroll{
-  transform:translate3d(0,22px,0);
-}
-.js .architecture-visual.reveal-on-scroll.is-visible{
-  transform:translate3d(0,0,0);
-}
-.gallery-track{
-  scroll-behavior:smooth;
-  -webkit-overflow-scrolling:touch;
-  scroll-padding-inline:5vw;
-}
-.gallery-photo img,
-.featured-photo img,
-.seller-image img,
-.trust-background{
-  transition:transform 1.1s cubic-bezier(.2,.65,.25,1);
-}
-@media(max-width:1050px){
-  .architecture-wrap{
-    grid-template-columns:1fr;
-    gap:1rem;
-  }
-  .architecture-copy{max-width:720px}
-  .architecture-image-wrap{
-    width:100%;
-    min-height:clamp(340px,58vw,520px);
-    margin:0;
-  }
-  .architecture-image{height:clamp(340px,58vw,520px)}
-}
+/* Phones and small tablets: the desktop composition, scaled to fit */
 @media(max-width:700px){
-  .architecture-section{
-    padding:4.5rem 0 3.5rem;
-  }
-  .architecture-wrap{
-    width:calc(100% - 2.5rem);
-    gap:.5rem;
-  }
-  .architecture-copy h2{
-    font-size:clamp(3.3rem,13vw,5.1rem);
-  }
-  .architecture-image-wrap{
-    min-height:300px;
-    margin-top:-.5rem;
-  }
-  .architecture-image{
-    height:330px;
-    opacity:.9;
-    -webkit-mask-image:radial-gradient(ellipse 88% 82% at 50% 50%,#000 58%,transparent 100%);
-    mask-image:radial-gradient(ellipse 88% 82% at 50% 50%,#000 58%,transparent 100%);
-  }
-  .architecture-image-caption{
-    left:2%;
-    bottom:0;
-    font-size:.5rem;
-  }
+ .hero-grid,.split{grid-template-columns:1fr}
+ .services a{flex-direction:column;justify-content:center;text-align:center;padding:.7rem .3rem}
+ .home main .services h3{font-size:.75rem}
+ .search{grid-template-columns:1fr 1fr 1fr}
+ .search input,.search button{grid-column:1/-1}
+ .four{grid-template-columns:1fr 1fr}
+ .arch{grid-template-columns:1fr 1fr;width:96%}
+ .home main .arch h2{font-size:2rem}
+ .cities{grid-template-columns:repeat(3,1fr)}
+ .reviews,.visit{grid-template-columns:1fr}
+ .visit iframe{min-height:320px}
+ .seller{grid-template-columns:1fr 1fr}
+ .home main .seller h2{font-size:2rem}
 }
 @media(prefers-reduced-motion:reduce){
-  .js .reveal-on-scroll,
-  .js .reveal-on-scroll.is-visible,
-  .js .architecture-visual.reveal-on-scroll,
-  .js .architecture-visual.reveal-on-scroll.is-visible{
-    opacity:1;
-    transform:none;
-    transition:none;
-  }
-  .architecture-image,
-  .gallery-photo img,
-  .featured-photo img,
-  .seller-image img,
-  .trust-background{
-    transform:none!important;
-    transition:none!important;
-  }
-  .gallery-track{scroll-behavior:auto}
+ .js [data-rv],.js .rv-img img{opacity:1;transform:none;clip-path:none;transition:none}
 }
-
 </style>
 {% endblock %}
 
-
 {% block content %}
-
-<!-- HERO -->
-<section class="hero">
- {% if True %}
- <video class="hero-media" autoplay muted loop playsinline
-  poster="{% static 'core/images/hero-villa.png' %}">
+<section class="hero dark">
+ <video autoplay muted loop playsinline poster="{% static 'core/images/hero-villa.png' %}">
   <source src="{% static 'video.b.mp4' %}" type="video/mp4">
  </video>
- {% endif %}
-
- <div class="hero-content">
-  <div class="hero-copy reveal">
-   <span class="kicker">ApexHaven · Property Services</span>
-   <h1>Find a place<br>where life <span>settles.</span></h1>
-   <p>
-    Considered residences, carefully selected properties and
-    experienced guidance to help you find a place that feels right.
-   </p>
-   <a class="btn-gold" href="{% url 'properties' %}">
-    Explore residences <span class="arrow">→</span>
-   </a>
+ <div class="wrap hero-grid">
+  <div data-rv>
+   <span class="kicker">ApexHaven · Real Estate &amp; Property Advisory · Kenya</span>
+   <h1>Property expertise.<br>Possibilities <span class="gold">realised.</span></h1>
+   <p>We help people buy, sell and let residential and commercial property, while supporting owners and investors with property and facility management, valuations, feasibility studies, project marketing and investment advisory. From the first enquiry to the final decision, our focus is clear guidance and property solutions that create lasting value.</p>
+   <a class="btn-x solid" href="{% url 'properties' %}">Explore properties →</a>
   </div>
-  <div class="hero-side-note">Exceptional properties · Kenya</div>
+  <aside class="card-x" data-rv aria-label="Contact ApexHaven">
+   <span class="kicker">Let’s make your next move</span>
+   <h2>Talk to our property team.</h2>
+   <p>Whether you are looking to buy, sell, let, manage or invest, our team is ready to help you take the next step.</p>
+   <dl>
+    <dt>Email our team</dt><dd><a href="{% url 'contact' %}">Send an enquiry ↗</a></dd>
+    <dt>Our service area</dt><dd>Kenya-wide property services. Nairobi and other key property markets.</dd>
+   </dl>
+   <a class="btn-x solid" href="{% url 'contact' %}">Contact ApexHaven →</a>
+  </aside>
  </div>
 </section>
 
-
-<!-- STATISTICS -->
-<section class="stats-strip">
+<section class="white">
  <div class="wrap stats">
-  <div class="stat">
-   <span class="stat-number" data-count="5">5</span>
-   <p>Kenyan cities</p>
-  </div>
-  <div class="stat">
-   <span class="stat-number" data-count="6">6</span>
-   <p>Property services</p>
-  </div>
-  <div class="stat">
-   <span class="stat-number" data-count="1">1</span>
-   <p>Dedicated adviser from first talk to handover</p>
-  </div>
-  <div class="stat">
-   <span class="stat-number" data-count="2">2</span>
-   <p>Ways to view: in person or by video</p>
-  </div>
+  <div class="stat"><b data-count="5">5</b><p>Kenyan cities</p></div>
+  <div class="stat"><b data-count="6">6</b><p>Property services</p></div>
+  <div class="stat"><b data-count="1">1</b><p>Dedicated adviser from first talk to handover</p></div>
+  <div class="stat"><b data-count="2">2</b><p>Ways to view: in person or by video</p></div>
  </div>
 </section>
 
-
-<!-- FEATURED RESIDENCES -->
-<section class="featured">
- <div class="wrap featured-layout">
-  <div class="featured-intro reveal">
-   <div>
-    <span class="kicker">Selected properties</span>
-    <h2>A place where<br><span class="gold">life settles.</span></h2>
-    <p>Explore residences selected for considered living.</p>
-   </div>
-   <a class="btn-outline" href="{% url 'properties' %}">
-    View properties <span class="arrow">→</span>
-   </a>
+<section class="dark pad">
+ <div class="wrap split">
+  <div data-rv>
+   <span class="kicker">Selected properties</span>
+   <h2>A place where<br><span class="gold">life settles.</span></h2>
+   <p>Explore residences selected for considered living.</p>
+   <a class="btn-x" href="{% url 'properties' %}">View properties →</a>
   </div>
-
-  <div class="featured-display">
+  <div class="trio">
    {% for item in featured|slice:":3" %}
-    <a class="featured-photo {% if forloop.counter == 2 %}main-photo{% else %}small-photo{% endif %}"
-       href="{% url 'property_detail' item.slug %}">
-     {% if item.image_url %}
-      <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
-     {% else %}
-      <img src="{% static 'core/images/interior-1.jpg' %}" alt="{{ item.title }}" loading="lazy">
-     {% endif %}
+    <a class="rv-img" href="{% url 'property_detail' item.slug %}">
+     <img src="{% if item.image_url %}{{ item.image_url }}{% else %}{% static 'core/images/interior-1.jpg' %}{% endif %}" alt="{{ item.title }}" loading="lazy">
     </a>
    {% empty %}
-    <a class="featured-photo small-photo" href="{% url 'properties' %}">
-     <img src="{% static 'core/images/rent-1.jpg' %}" alt="Selected residence">
-    </a>
-    <a class="featured-photo main-photo" href="{% url 'properties' %}">
-     <img src="{% static 'core/images/hero-villa.png' %}" alt="Luxury residence">
-    </a>
-    <a class="featured-photo small-photo" href="{% url 'properties' %}">
-     <img src="{% static 'core/images/interior-2.jpg' %}" alt="Contemporary residence">
-    </a>
+    <a class="rv-img" href="{% url 'properties' %}"><img src="{% static 'core/images/rent-1.jpg' %}" alt="Selected residence"></a>
+    <a class="rv-img" href="{% url 'properties' %}"><img src="{% static 'core/images/hero-villa.png' %}" alt="Luxury residence"></a>
+    <a class="rv-img" href="{% url 'properties' %}"><img src="{% static 'core/images/interior-2.jpg' %}" alt="Contemporary residence"></a>
    {% endfor %}
   </div>
  </div>
 </section>
 
-
-<!-- SERVICES -->
-<section class="services-section">
- <div class="wrap services-layout">
-  <div class="services-intro reveal">
+<section class="light pad">
+ <div class="wrap split">
+  <div data-rv>
    <span class="kicker">Our expertise</span>
    <h2>What we do</h2>
-   <p>
-    Comprehensive real estate solutions for individuals,
-    property owners and investors.
-   </p>
-   <a class="btn-outline" href="{% url 'contact' %}">
-    Explore services <span class="arrow">→</span>
-   </a>
+   <p>Comprehensive real estate solutions for individuals, property owners and investors.</p>
+   <a class="btn-x" href="{% url 'services' %}">Explore services →</a>
   </div>
-
-  <div class="services-grid">
-   <a class="service-item" href="{% url 'properties' %}">
-    <span class="service-icon">⌂</span>
-    <h3>Estate agency<br>and management</h3>
-   </a>
-   <a class="service-item" href="{% url 'contact' %}">
-    <span class="service-icon">♧</span>
-    <h3>Feasibility<br>studies</h3>
-   </a>
-   <a class="service-item" href="{% url 'contact' %}">
-    <span class="service-icon">▥</span>
-    <h3>Facility<br>management</h3>
-   </a>
-   <a class="service-item" href="{% url 'contact' %}">
-    <span class="service-icon">♧</span>
-    <h3>Property<br>valuation</h3>
-   </a>
-   <a class="service-item" href="{% url 'contact' %}">
-    <span class="service-icon">⚑</span>
-    <h3>Project<br>marketing</h3>
-   </a>
-   <a class="service-item" href="{% url 'contact' %}">
-    <span class="service-icon">▤</span>
-    <h3>Investment<br>advisory</h3>
-   </a>
+  <div class="services" data-rv>
+   <a href="{% url 'properties' %}"><span>⌂</span><h3>Estate agency and management</h3></a>
+   <a href="{% url 'contact' %}"><span>♧</span><h3>Feasibility studies</h3></a>
+   <a href="{% url 'contact' %}"><span>▥</span><h3>Facility management</h3></a>
+   <a href="{% url 'contact' %}"><span>♢</span><h3>Property valuation</h3></a>
+   <a href="{% url 'contact' %}"><span>⚑</span><h3>Project marketing</h3></a>
+   <a href="{% url 'contact' %}"><span>▤</span><h3>Investment advisory</h3></a>
   </div>
  </div>
 </section>
 
-
-<!-- PROPERTY SEARCH -->
-<section class="search-section">
- <div class="wrap">
-  <form class="property-search" action="{% url 'properties' %}" method="get" role="search">
-   <input class="search-field" name="q" placeholder="⌕  Search for properties..." aria-label="Search properties">
-
-   <select class="search-field" name="city" aria-label="Where">
-    <option value="">Where: any city</option>
-    <option value="Nairobi">Nairobi</option>
-    <option value="Mombasa">Mombasa</option>
-    <option value="Kisumu">Kisumu</option>
-    <option value="Nakuru">Nakuru</option>
-    <option value="Nanyuki">Nanyuki</option>
-   </select>
-
-   <select class="search-field" name="category" aria-label="Residence">
-    <option value="">Residence: any</option>
-    <option value="apartment">Apartment</option>
-    <option value="house">House</option>
-    <option value="villa">Villa</option>
-   </select>
-
-   <select class="search-field" name="status" aria-label="Buy or rent">
-    <option value="">Buy or rent: any</option>
-    <option value="sale">Buy</option>
-    <option value="rent">Rent</option>
-   </select>
-
-   <button class="search-submit" type="submit">Search →</button>
-  </form>
- </div>
-</section>
-
-
-<!-- BUY WITH CONFIDENCE -->
-<section class="trust-section">
- <img class="trust-background"
-      src="{% static 'core/images/confidence.jpg' %}"
-      alt="Elegant contemporary living room">
-
- <div class="trust-content">
-  <span class="kicker">Your peace of mind matters</span>
-  <h2>Buy with<br><span>confidence.</span></h2>
-
-  <div class="trust-items">
-   <div class="trust-item">
-    <span class="trust-icon">♢</span>
-    <h3>Verified ownership</h3>
-    <p>Title documents checked before a home is listed.</p>
-   </div>
-   <div class="trust-item">
-    <span class="trust-icon">◇</span>
-    <h3>Clear pricing</h3>
-    <p>Price, fees and payment terms explained upfront.</p>
-   </div>
-   <div class="trust-item">
-    <span class="trust-icon">♧</span>
-    <h3>A personal adviser</h3>
-    <p>One person from your first viewing to handover.</p>
-   </div>
-   <div class="trust-item">
-    <span class="trust-icon">✧</span>
-    <h3>Buying from abroad</h3>
-    <p>Video tours and remote paperwork support.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-
-<!-- ARCHITECTURAL DESIGN FEATURE -->
-<section class="architecture-section" aria-labelledby="architecture-title">
- <div class="architecture-wrap">
-  <div class="architecture-copy reveal">
-   <span class="architecture-kicker">Homes chosen with care</span>
-   <h2 id="architecture-title">From architectural<br>design to<br><em>refined living.</em></h2>
-   <p>We take the time to understand what matters to you, then guide you towards a residence that feels right.</p>
-   <a class="architecture-button" href="{% url 'properties' %}">Browse all residences <span aria-hidden="true">↗</span></a>
-   <span class="architecture-note">Thoughtful spaces. Considered living. A better way home.</span>
-  </div>
-
-  <div class="architecture-visual" aria-label="A contemporary residence, from its garden and living spaces to its structural frame and services">
-   <div class="architecture-image-wrap">
-    <img class="architecture-image scroll-image" src="{% static 'core/images/architecture-exploded.webp' %}" alt="Exploded architectural illustration showing services, frame, floor slab, living spaces and garden" loading="lazy">
-    <span class="architecture-image-caption">A considered approach to every detail</span>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- RENTALS, FURNISHED STAYS AND INTERIORS -->
-<div class="gallery-chapters">
-
- <section class="gallery-chapter" aria-label="Residences to rent">
-  <div class="gallery-pin">
-   <div class="gallery-head">
-    <div>
-     <span class="kicker">Find your next home</span>
-     <h2>Residences to rent</h2>
-    </div>
-    <p>Discover spaces selected for considered living.</p>
-   </div>
-
-   <div class="gallery-track">
-    {% if rentals %}
-     {% for item in rentals|slice:":7" %}
-      <a class="gallery-card" href="{% url 'property_detail' item.slug %}">
-       <span class="gallery-photo">
-        {% if item.image_url %}
-         <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
-        {% else %}
-         <img src="{% static 'core/images/interior-1.jpg' %}" alt="{{ item.title }}" loading="lazy">
-        {% endif %}
-       </span>
-       <span class="gallery-meta">
-        <strong>{{ item.title }}</strong>
-        <small>{{ item.price }}</small>
-       </span>
-       <span class="gallery-link">Explore residence →</span>
-      </a>
-     {% endfor %}
-    {% else %}
-     {% for image in "123" %}
-      <a class="gallery-card" href="{% url 'properties' %}?status=rent">
-       <span class="gallery-photo">
-        {% if forloop.counter == 1 %}
-         <img src="{% static 'core/images/rent-1.jpg' %}" alt="Rental residence">
-        {% elif forloop.counter == 2 %}
-         <img src="{% static 'core/images/rent-2.jpg' %}" alt="Rental residence">
-        {% else %}
-         <img src="{% static 'core/images/rent-3.jpg' %}" alt="Rental residence">
-        {% endif %}
-       </span>
-       <span class="gallery-meta"><strong>Residences to rent</strong><small>Enquire</small></span>
-       <span class="gallery-link">Explore rentals →</span>
-      </a>
-     {% endfor %}
-    {% endif %}
-   </div>
-  </div>
- </section>
-
-
- <section class="gallery-chapter" aria-label="Furnished stays">
-  <div class="gallery-pin">
-   <div class="gallery-head">
-    <div>
-     <span class="kicker">Stay beautifully</span>
-     <h2>Furnished stays</h2>
-    </div>
-    <p>Thoughtfully furnished spaces for shorter and extended stays.</p>
-   </div>
-
-   <div class="gallery-track">
-    {% if furnished %}
-     {% for item in furnished|slice:":7" %}
-      <a class="gallery-card" href="{% url 'property_detail' item.slug %}">
-       <span class="gallery-photo">
-        {% if item.image_url %}
-         <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
-        {% else %}
-         <img src="{% static 'core/images/interior-1.jpg' %}" alt="{{ item.title }}" loading="lazy">
-        {% endif %}
-       </span>
-       <span class="gallery-meta">
-        <strong>{{ item.title }}</strong>
-        <small>{{ item.price }}</small>
-       </span>
-       <span class="gallery-link">Explore furnished stays →</span>
-      </a>
-     {% endfor %}
-    {% else %}
-     <a class="gallery-card" href="{% url 'properties' %}?q=furnished">
-      <span class="gallery-photo"><img src="{% static 'core/images/stay-1.jpg' %}" alt="Furnished accommodation"></span>
-      <span class="gallery-meta"><strong>Furnished stays</strong><small>Enquire</small></span>
-     </a>
-     <a class="gallery-card" href="{% url 'properties' %}?q=furnished">
-      <span class="gallery-photo"><img src="{% static 'core/images/stay-2.jpg' %}" alt="Furnished accommodation"></span>
-      <span class="gallery-meta"><strong>Furnished stays</strong><small>Enquire</small></span>
-     </a>
-     <a class="gallery-card" href="{% url 'properties' %}?q=furnished">
-      <span class="gallery-photo"><img src="{% static 'core/images/stay-3.jpg' %}" alt="Furnished accommodation"></span>
-      <span class="gallery-meta"><strong>Furnished stays</strong><small>Enquire</small></span>
-     </a>
-    {% endif %}
-   </div>
-  </div>
- </section>
-
-
- <section class="gallery-chapter" aria-label="Interiors">
-  <div class="gallery-pin">
-   <div class="gallery-head">
-    <div>
-     <span class="kicker">Designed to inspire</span>
-     <h2>Interiors to come home to</h2>
-    </div>
-    <p>Discover the details, atmosphere and spaces that make a residence special.</p>
-   </div>
-
-   <div class="gallery-track">
-    {% if interiors %}
-     {% for item in interiors|slice:":7" %}
-      <a class="gallery-card" href="{% url 'property_detail' item.slug %}">
-       <span class="gallery-photo">
-        {% if item.image_url %}
-         <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy">
-        {% else %}
-         <img src="{% static 'core/images/interior-1.jpg' %}" alt="{{ item.title }}" loading="lazy">
-        {% endif %}
-       </span>
-       <span class="gallery-meta">
-        <strong>{{ item.title }}</strong>
-        <small>{{ item.price }}</small>
-       </span>
-       <span class="gallery-link">Explore residence →</span>
-      </a>
-     {% endfor %}
-    {% else %}
-     <a class="gallery-card" href="{% url 'properties' %}">
-      <span class="gallery-photo"><img src="{% static 'core/images/interior-1.jpg' %}" alt="Elegant interior"></span>
-      <span class="gallery-meta"><strong>Elegant interiors</strong><small>Explore</small></span>
-     </a>
-     <a class="gallery-card" href="{% url 'properties' %}">
-      <span class="gallery-photo"><img src="{% static 'core/images/interior-2.jpg' %}" alt="Contemporary interior"></span>
-      <span class="gallery-meta"><strong>Contemporary living</strong><small>Explore</small></span>
-     </a>
-     <a class="gallery-card" href="{% url 'properties' %}">
-      <span class="gallery-photo"><img src="{% static 'core/images/interior-3.jpg' %}" alt="Refined interior"></span>
-      <span class="gallery-meta"><strong>Refined spaces</strong><small>Explore</small></span>
-     </a>
-    {% endif %}
-   </div>
-  </div>
- </section>
-
-</div>
-
-
-<!-- HOW IT WORKS -->
-<section class="how-section">
- <div class="wrap">
-  <span class="kicker">A simple journey</span>
-  <h2>From first conversation<br>to your new keys.</h2>
-
-  <div class="process-grid">
-   <div class="process-item">
-    <span class="process-number">01</span>
-    <h3>Tell us what you need</h3>
-    <p>Share your preferred city, budget, residence type and expectations.</p>
-   </div>
-   <div class="process-item">
-    <span class="process-number">02</span>
-    <h3>View in private</h3>
-    <p>Arrange a personal appointment or join a convenient video tour.</p>
-   </div>
-   <div class="process-item">
-    <span class="process-number">03</span>
-    <h3>Check and agree</h3>
-    <p>Review the property documents, terms and details before proceeding.</p>
-   </div>
-   <div class="process-item">
-    <span class="process-number">04</span>
-    <h3>Collect your keys</h3>
-    <p>Your adviser remains available through the handover process.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-
-<!-- CITIES -->
-<section class="cities-section">
- <div class="wrap">
-  <span class="kicker">Where we operate</span>
-  <h2>Explore by city.</h2>
-
-  <div class="cities-grid">
-   <a class="city-link" href="{% url 'properties' %}?q=Nairobi">Nairobi ↗</a>
-   <a class="city-link" href="{% url 'properties' %}?q=Mombasa">Mombasa ↗</a>
-   <a class="city-link" href="{% url 'properties' %}?q=Kisumu">Kisumu ↗</a>
-   <a class="city-link" href="{% url 'properties' %}?q=Nakuru">Nakuru ↗</a>
-   <a class="city-link" href="{% url 'properties' %}?q=Nanyuki">Nanyuki ↗</a>
-  </div>
- </div>
-</section>
-
-
-<!-- SELLING AND LETTING -->
-<section class="seller-callout">
- <div class="seller-copy">
-  <span class="kicker">ApexHaven · Property Services</span>
-  <h2>Selling or<br>letting a home?</h2>
-  <p>
-   An experienced adviser will guide you through the process,
-   from the first conversation to finding the right person
-   for your property.
-  </p>
-  <a class="btn-outline" href="{% url 'contact' %}">
-   List your property <span class="arrow">→</span>
-  </a>
-  <span class="seller-footnote">A considered approach to selling and letting.</span>
- </div>
-
- <a class="seller-image" href="{% url 'contact' %}"
-    aria-label="Contact ApexHaven about selling or letting your property">
-  <img src="{% static 'core/images/sell.jpg' %}"
-       alt="Contemporary architectural residence and landscaped staircase"
-       loading="lazy">
-  <span class="seller-caption">
-   PROPERTY SALES &amp; LETTINGS
-   <span>KENYA</span>
-  </span>
- </a>
-</section>
-
-
-<!-- FAQ -->
-<section class="faq-section">
- <div class="wrap">
-  <span class="kicker">A little more information</span>
-  <h2>Common questions.</h2>
-
-  <details>
-   <summary>Can I view a home from outside Kenya?</summary>
-   <p>Yes. You can arrange a video tour with an adviser.</p>
-  </details>
-
-  <details>
-   <summary>What costs should I expect besides the price?</summary>
-   <p>Buyers usually pay stamp duty and legal fees. Some properties also carry service charges. Ask your adviser for the figures for a specific property.</p>
-  </details>
-
-  <details>
-   <summary>Should I use my own lawyer?</summary>
-   <p>Yes. Have an independent advocate check the title and sale agreement before making payment.</p>
-  </details>
-
-  <details>
-   <summary>What do I need to rent?</summary>
-   <p>Requirements vary by property. Expect to provide identification and pay the agreed deposit.</p>
-  </details>
- </div>
-</section>
-
-
-<!-- PRIVATE VIEWING -->
-<section class="wrap viewing-section" id="viewing">
- <div>
-  <span class="kicker">Your next step</span>
-  <h2>Visit in<br><span class="gold">private.</span></h2>
-  <p>Choose a convenient time. An ApexHaven adviser will get back to you to confirm your appointment.</p>
- </div>
-
- <form class="viewing-form" action="{% url 'contact' %}" method="post">
-  {% csrf_token %}
-
-  <input class="search-field" name="name" placeholder="Full name"
-         aria-label="Full name" autocomplete="name" required>
-
-  <input class="search-field" name="phone" type="tel"
-         placeholder="Phone or WhatsApp" aria-label="Phone or WhatsApp"
-         autocomplete="tel" required>
-
-  <input class="search-field" name="preferred_date" type="date"
-         aria-label="Preferred date">
-
-  <select class="search-field" name="viewing_type" aria-label="Viewing type">
-   <option value="in_person">In person</option>
-   <option value="video">Video tour</option>
+<section class="white" style="padding-block:1.2rem">
+ <form class="wrap search" action="{% url 'properties' %}" method="get" role="search">
+  <input class="field-x" name="q" placeholder="Search for properties..." aria-label="Search properties">
+  <select class="field-x" name="city" aria-label="Where">
+   <option value="">Any city</option><option>Nairobi</option><option>Mombasa</option><option>Kisumu</option><option>Nakuru</option><option>Nanyuki</option>
   </select>
-
-  <button class="search-submit full" type="submit">
-   Request private viewing →
-  </button>
+  <select class="field-x" name="category" aria-label="Residence">
+   <option value="">Any home</option><option value="apartment">Apartment</option><option value="house">House</option><option value="villa">Villa</option>
+  </select>
+  <select class="field-x" name="status" aria-label="Buy or rent">
+   <option value="">Buy or rent</option><option value="sale">Buy</option><option value="rent">Rent</option>
+  </select>
+  <button class="submit-x" type="submit">Search →</button>
  </form>
 </section>
 
+<section class="light pad" id="featured-listings" aria-labelledby="listings-title">
+ <div class="wrap">
+  <div data-rv>
+   <span class="kicker">On the market</span>
+   <h2 id="listings-title">Featured listings</h2>
+  </div>
+  <div class="listing-grid">
+   <article class="listing">
+    <span class="listing-photo rv-img"><img src="{% static 'core/images/rent-1.jpg' %}" alt="Modern apartment" loading="lazy"></span>
+    <div class="listing-body">
+     <h3>Modern apartment</h3>
+     <p>For rent · Sample listing</p>
+     <p><strong>Price on request</strong></p>
+     <button class="btn-x" type="button">View listing</button>
+    </div>
+   </article>
+   <article class="listing">
+    <span class="listing-photo rv-img"><img src="{% static 'core/images/interior-1.jpg' %}" alt="Family house" loading="lazy"></span>
+    <div class="listing-body">
+     <h3>Family house</h3>
+     <p>For sale · Sample listing</p>
+     <p><strong>Price on request</strong></p>
+     <button class="btn-x" type="button">View listing</button>
+    </div>
+   </article>
+   <article class="listing">
+    <span class="listing-photo rv-img"><img src="{% static 'core/images/stay-1.jpg' %}" alt="Furnished suite" loading="lazy"></span>
+    <div class="listing-body">
+     <h3>Furnished suite</h3>
+     <p>Furnished stay · Sample listing</p>
+     <p><strong>Price on request</strong></p>
+     <button class="btn-x" type="button">View listing</button>
+    </div>
+   </article>
+   <article class="listing">
+    <span class="listing-photo rv-img"><img src="{% static 'core/images/rent-2.jpg' %}" alt="Garden villa" loading="lazy"></span>
+    <div class="listing-body">
+     <h3>Garden villa</h3>
+     <p>For sale · Sample listing</p>
+     <p><strong>Price on request</strong></p>
+     <button class="btn-x" type="button">View listing</button>
+    </div>
+   </article>
+   <article class="listing">
+    <span class="listing-photo rv-img"><img src="{% static 'core/images/interior-2.jpg' %}" alt="City apartment" loading="lazy"></span>
+    <div class="listing-body">
+     <h3>City apartment</h3>
+     <p>For rent · Sample listing</p>
+     <p><strong>Price on request</strong></p>
+     <button class="btn-x" type="button">View listing</button>
+    </div>
+   </article>
+   <article class="listing">
+    <span class="listing-photo rv-img"><img src="{% static 'core/images/stay-2.jpg' %}" alt="Serviced studio" loading="lazy"></span>
+    <div class="listing-body">
+     <h3>Serviced studio</h3>
+     <p>Furnished stay · Sample listing</p>
+     <p><strong>Price on request</strong></p>
+     <button class="btn-x" type="button">View listing</button>
+    </div>
+   </article>
+  </div>
+  <div class="more"><button class="btn-x solid" type="button">View more listings</button></div>
+ </div>
+</section>
+
+<section class="trust dark pad">
+ <img src="{% static 'core/images/confidence.jpg' %}" alt="Elegant contemporary living room" loading="lazy">
+ <div class="wrap" data-rv>
+  <span class="kicker">Your peace of mind matters</span>
+  <h2>Buy with<br><span class="gold">confidence.</span></h2>
+  <div class="four">
+   <div><h3>Verified ownership</h3><p>Title documents checked before a home is listed.</p></div>
+   <div><h3>Clear pricing</h3><p>Price, fees and payment terms explained upfront.</p></div>
+   <div><h3>A personal adviser</h3><p>One person from your first viewing to handover.</p></div>
+   <div><h3>Buying from abroad</h3><p>Video tours and remote paperwork support.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="light pad" style="background:#e9e6d3" aria-labelledby="arch-title">
+ <div class="wrap arch">
+  <div data-rv>
+   <span class="kicker">Homes chosen with care</span>
+   <h2 id="arch-title">From architectural design to refined living.</h2>
+   <p>We take the time to understand what matters to you, then guide you towards a residence that feels right.</p>
+   <a class="btn-x" href="{% url 'properties' %}">Browse all residences ↗</a>
+  </div>
+  <div class="rv-img">
+   <img src="{% static 'core/images/architecture-exploded.webp' %}" alt="Exploded architectural illustration showing services, frame, floor slab, living spaces and garden" loading="lazy">
+  </div>
+ </div>
+</section>
+
+<section class="light pad" aria-label="Residences to rent">
+ <div class="wrap gallery-head" data-rv>
+  <div><span class="kicker">Find your next home</span><h2>Residences to rent</h2></div>
+  <p>Discover spaces selected for considered living.</p>
+ </div>
+ <div class="gallery-track">
+  {% for item in rentals|slice:":7" %}
+   <a class="gallery-card" href="{% url 'property_detail' item.slug %}">
+    <span class="gallery-photo rv-img"><img src="{% if item.image_url %}{{ item.image_url }}{% else %}{% static 'core/images/interior-1.jpg' %}{% endif %}" alt="{{ item.title }}" loading="lazy"></span>
+    <span class="gallery-meta"><strong>{{ item.title }}</strong><small>{{ item.price }}</small></span>
+    <span class="gallery-link">Explore residence →</span>
+   </a>
+  {% empty %}
+   {% for n in "123" %}
+    <a class="gallery-card" href="{% url 'properties' %}?status=rent">
+     <span class="gallery-photo rv-img"><img src="{% static 'core/images/rent-'|add:n|add:'.jpg' %}" alt="Rental residence" loading="lazy"></span>
+     <span class="gallery-meta"><strong>Residences to rent</strong><small>Enquire</small></span>
+     <span class="gallery-link">Explore rentals →</span>
+    </a>
+   {% endfor %}
+  {% endfor %}
+ </div>
+</section>
+
+<section class="dark pad" aria-label="Furnished stays">
+ <div class="wrap gallery-head" data-rv>
+  <div><span class="kicker">Stay beautifully</span><h2>Furnished stays</h2></div>
+  <p>Thoughtfully furnished spaces for shorter and extended stays.</p>
+ </div>
+ <div class="gallery-track">
+  {% for item in furnished|slice:":7" %}
+   <a class="gallery-card" href="{% url 'property_detail' item.slug %}">
+    <span class="gallery-photo rv-img"><img src="{% if item.image_url %}{{ item.image_url }}{% else %}{% static 'core/images/interior-1.jpg' %}{% endif %}" alt="{{ item.title }}" loading="lazy"></span>
+    <span class="gallery-meta"><strong>{{ item.title }}</strong><small>{{ item.price }}</small></span>
+    <span class="gallery-link">Explore furnished stays →</span>
+   </a>
+  {% empty %}
+   {% for n in "123" %}
+    <a class="gallery-card" href="{% url 'properties' %}?q=furnished">
+     <span class="gallery-photo rv-img"><img src="{% static 'core/images/stay-'|add:n|add:'.jpg' %}" alt="Furnished accommodation" loading="lazy"></span>
+     <span class="gallery-meta"><strong>Furnished stays</strong><small>Enquire</small></span>
+    </a>
+   {% endfor %}
+  {% endfor %}
+ </div>
+</section>
+
+<section class="light pad" aria-label="Interiors">
+ <div class="wrap gallery-head" data-rv>
+  <div><span class="kicker">Designed to inspire</span><h2>Interiors to come home to</h2></div>
+  <p>Discover the details, atmosphere and spaces that make a residence special.</p>
+ </div>
+ <div class="gallery-track">
+  {% for item in interiors|slice:":7" %}
+   <a class="gallery-card" href="{% url 'property_detail' item.slug %}">
+    <span class="gallery-photo rv-img"><img src="{% if item.image_url %}{{ item.image_url }}{% else %}{% static 'core/images/interior-1.jpg' %}{% endif %}" alt="{{ item.title }}" loading="lazy"></span>
+    <span class="gallery-meta"><strong>{{ item.title }}</strong><small>{{ item.price }}</small></span>
+    <span class="gallery-link">Explore residence →</span>
+   </a>
+  {% empty %}
+   <a class="gallery-card" href="{% url 'properties' %}"><span class="gallery-photo rv-img"><img src="{% static 'core/images/interior-1.jpg' %}" alt="Elegant interior" loading="lazy"></span><span class="gallery-meta"><strong>Elegant interiors</strong><small>Explore</small></span></a>
+   <a class="gallery-card" href="{% url 'properties' %}"><span class="gallery-photo rv-img"><img src="{% static 'core/images/interior-2.jpg' %}" alt="Contemporary interior" loading="lazy"></span><span class="gallery-meta"><strong>Contemporary living</strong><small>Explore</small></span></a>
+   <a class="gallery-card" href="{% url 'properties' %}"><span class="gallery-photo rv-img"><img src="{% static 'core/images/interior-3.jpg' %}" alt="Refined interior" loading="lazy"></span><span class="gallery-meta"><strong>Refined spaces</strong><small>Explore</small></span></a>
+  {% endfor %}
+ </div>
+</section>
+
+<section class="white pad">
+ <div class="wrap" data-rv>
+  <span class="kicker">A simple journey</span>
+  <h2>From first conversation<br>to your new keys.</h2>
+  <div class="four">
+   <div><h3>1. Tell us what you need</h3><p>Share your preferred city, budget, residence type and expectations.</p></div>
+   <div><h3>2. View in private</h3><p>Arrange a personal appointment or join a convenient video tour.</p></div>
+   <div><h3>3. Check and agree</h3><p>Review the property documents, terms and details before proceeding.</p></div>
+   <div><h3>4. Collect your keys</h3><p>Your adviser remains available through the handover process.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="light pad">
+ <div class="wrap" data-rv>
+  <span class="kicker">Where we operate</span>
+  <h2>Explore by city.</h2>
+  <div class="cities">
+   <a href="{% url 'properties' %}?q=Nairobi">Nairobi ↗</a>
+   <a href="{% url 'properties' %}?q=Mombasa">Mombasa ↗</a>
+   <a href="{% url 'properties' %}?q=Kisumu">Kisumu ↗</a>
+   <a href="{% url 'properties' %}?q=Nakuru">Nakuru ↗</a>
+   <a href="{% url 'properties' %}?q=Nanyuki">Nanyuki ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="seller dark">
+ <div class="seller-copy" data-rv>
+  <span class="kicker">ApexHaven · Property Services</span>
+  <h2>Selling or letting a home?</h2>
+  <p>An experienced adviser will guide you through the process, from the first conversation to finding the right person for your property.</p>
+  <a class="btn-x" href="{% url 'contact' %}">List your property →</a>
+ </div>
+ <a class="seller-image rv-img" href="{% url 'contact' %}" aria-label="Contact ApexHaven about selling or letting your property">
+  <img src="{% static 'core/images/sell.jpg' %}" alt="Contemporary residence and landscaped staircase">
+ </a>
+</section>
+
+<section class="faq light pad">
+ <div class="wrap" data-rv>
+  <span class="kicker">A little more information</span>
+  <h2>Common questions.</h2>
+  <details><summary>Can I view a home from outside Kenya?</summary><p>Yes. You can arrange a video tour with an adviser.</p></details>
+  <details><summary>What costs should I expect besides the price?</summary><p>Buyers usually pay stamp duty and legal fees. Some properties also carry service charges. Ask your adviser for the figures for a specific property.</p></details>
+  <details><summary>Should I use my own lawyer?</summary><p>Yes. Have an independent advocate check the title and sale agreement before making payment.</p></details>
+  <details><summary>What do I need to rent?</summary><p>Requirements vary by property. Expect to provide identification and pay the agreed deposit.</p></details>
+ </div>
+</section>
+
+<!-- Replace "Nairobi, Kenya" with your exact office address or Google business name -->
+{% with place=company_address|default:"Nairobi, Kenya" %}
+<section class="dark pad" id="reviews" aria-labelledby="reviews-title">
+ <div class="wrap">
+  <div class="reviews-head" data-rv>
+   <div>
+    <span class="kicker">Client experiences</span>
+    <h2 id="reviews-title">What our customers<br><span class="gold">say.</span></h2>
+   </div>
+   <a class="btn-x solid" href="{{ google_reviews_url|default:'https://www.google.com/maps/search/?api=1&query=ApexHaven+Investment+Nairobi' }}" target="_blank" rel="noopener noreferrer">View us on Google ↗</a>
+  </div>
+
+  <!-- Sample text: replace with real reviews, used with your clients' permission -->
+  <div class="reviews" data-rv>
+   <blockquote class="review"><p>Sample review. A buyer’s own words about finding their home will appear here.</p><footer>Client name · Buyer</footer></blockquote>
+   <blockquote class="review"><p>Sample review. A tenant’s own words about renting with your team will appear here.</p><footer>Client name · Tenant</footer></blockquote>
+   <blockquote class="review"><p>Sample review. A property owner’s own words about your service will appear here.</p><footer>Client name · Property owner</footer></blockquote>
+  </div>
+
+  <div class="visit" data-rv>
+   <div class="visit-info">
+    <span class="kicker">Find us</span>
+    <h2>Come and see us.</h2>
+    <p>{{ place }}</p>
+    <a class="btn-x solid" href="https://www.google.com/maps/dir/?api=1&destination={{ place|urlencode }}" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
+   </div>
+   <iframe src="https://maps.google.com/maps?q={{ place|urlencode }}&output=embed" title="Map showing ApexHaven Investment" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+ </div>
+</section>
+{% endwith %}
 {% endblock %}
 
-
 {% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 <script>
-(()=>{
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- document.documentElement.classList.add('js');
+(() => {
+  'use strict';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll('[data-rv], .rv-img');
 
- /* Add tasteful reveal behaviour to key content without changing the layout. */
- const revealSelectors=[
-  '.featured-intro','.featured-photo','.services-intro','.service-item',
-  '.trust-content','.trust-item','.architecture-copy','.architecture-visual',
-  '.gallery-head','.gallery-card','.process-item','.city-link',
-  '.seller-copy','.seller-image','.faq-section h2','.faq-section details',
-  '.viewing-section > div','.viewing-form'
- ];
- revealSelectors.forEach(selector=>{
-  document.querySelectorAll(selector).forEach((el,index)=>{
-   if(!el.classList.contains('reveal-on-scroll')){
-    el.classList.add('reveal-on-scroll');
-    if(el.classList.contains('service-item') || el.classList.contains('gallery-card') ||
-       el.classList.contains('process-item') || el.classList.contains('city-link') ||
-       el.classList.contains('trust-item')){
-      el.style.setProperty('--reveal-delay',Math.min(index%7,6)*75+'ms');
-    }
-   }
-  });
- });
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('in'));
+    document.querySelector('.hero video')?.pause();
+  } else {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add('in');
+        observer.unobserve(target);
+        const counters = target.querySelectorAll('[data-count]');
+        counters.forEach(el => {
+          const start = performance.now();
+          const tick = now => {
+            const p = Math.max(0, Math.min((now - start) / 1200, 1));
+            el.textContent = Math.round(el.dataset.count * p);
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      });
+    }, { threshold: 0.08 });
 
- const revealItems=document.querySelectorAll('.reveal,.reveal-on-scroll');
- if(reduced || !('IntersectionObserver' in window)){
-  revealItems.forEach(el=>el.classList.add('in','is-visible'));
- }else{
-  const revealObserver=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(entry.isIntersecting){
-     entry.target.classList.add('in','is-visible');
-     revealObserver.unobserve(entry.target);
-    }
-   });
-  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
-  revealItems.forEach(el=>revealObserver.observe(el));
- }
+    items.forEach(el => observer.observe(el));
+    const stats = document.querySelector('.stats');
+    if (stats) observer.observe(stats);
+  }
 
- /* Count-up statistics. */
- const counters=document.querySelectorAll('[data-count]');
- if('IntersectionObserver' in window){
-  const countObserver=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(!entry.isIntersecting)return;
-    const el=entry.target;
-    const target=Number(el.dataset.count);
-    if(reduced){el.textContent=target;}
-    else{
-     const start=performance.now();
-     const tick=now=>{
-      const progress=Math.min((now-start)/1300,1);
-      el.textContent=Math.round(target*(1-Math.pow(1-progress,3)));
-      if(progress<1)requestAnimationFrame(tick);
-     };
-     requestAnimationFrame(tick);
-    }
-    countObserver.unobserve(el);
-   });
-  },{threshold:.5});
-  counters.forEach(el=>countObserver.observe(el));
- }else{
-  counters.forEach(el=>el.textContent=el.dataset.count);
- }
-
- /* Reveal gallery photos as they enter the viewport. */
- const photos=document.querySelectorAll('.gallery-photo');
- if('IntersectionObserver' in window){
-  const photoObserver=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(entry.isIntersecting){
-     entry.target.classList.add('seen');
-     photoObserver.unobserve(entry.target);
-    }
-   });
-  },{threshold:.12,rootMargin:'0px 0px 60px 0px'});
-  photos.forEach(photo=>photoObserver.observe(photo));
- }else{
-  photos.forEach(photo=>photo.classList.add('seen'));
- }
-
- /* Saved properties, where save controls are present. */
- document.querySelectorAll('.save').forEach(button=>{
-  const key='saved:'+button.dataset.slug;
-  const set=saved=>{
-   button.textContent=saved?'♥ Saved':'♡ Save residence';
-   button.setAttribute('aria-pressed',String(saved));
-  };
-  try{set(localStorage.getItem(key)==='1');}catch(error){}
-  button.addEventListener('click',()=>{
-   const saved=button.getAttribute('aria-pressed')!=='true';
-   set(saved);
-   try{localStorage.setItem(key,saved?'1':'0');}catch(error){}
-  });
- });
-
- const video=document.querySelector('.hero video');
- if(reduced && video)video.pause();
-
- /* Smooth, restrained scroll-linked image drift (parallax). */
- const scrollImages=[...document.querySelectorAll(
-  '.gallery-photo img,.architecture-image,.featured-photo img,.seller-image img,.trust-background'
- )];
- let imageFrame=0;
- let lastScrollY=window.scrollY;
- const updateScrollImages=()=>{
-  imageFrame=0;
-  const viewport=window.innerHeight||1;
-  scrollImages.forEach(image=>{
-   const rect=image.getBoundingClientRect();
-   if(rect.bottom < -100 || rect.top > viewport+100)return;
-   const center=rect.top+rect.height/2;
-   const progress=(center-viewport/2)/viewport;
-   const shift=Math.max(-18,Math.min(18,progress*-18));
-   image.style.setProperty('--image-scroll',reduced?'0px':shift.toFixed(2)+'px');
-  });
-  lastScrollY=window.scrollY;
- };
- const requestImageUpdate=()=>{
-  if(!imageFrame)imageFrame=requestAnimationFrame(updateScrollImages);
- };
- if(!reduced){
-  window.addEventListener('scroll',requestImageUpdate,{passive:true});
-  window.addEventListener('resize',requestImageUpdate,{passive:true});
-  updateScrollImages();
- }
-
- /* Smooth horizontal gallery scrolling: wheel/trackpad and touch remain supported. */
- document.querySelectorAll('.gallery-track').forEach(track=>{
-  track.addEventListener('wheel',event=>{
-   if(Math.abs(event.deltaY)>Math.abs(event.deltaX) && track.scrollWidth>track.clientWidth){
-    event.preventDefault();
-    track.scrollBy({left:event.deltaY,behavior:'smooth'});
-   }
-  },{passive:false});
- });
-
- /* Smooth anchor navigation with reduced-motion support. */
- document.querySelectorAll('a[href^="#"]').forEach(link=>{
-  link.addEventListener('click',event=>{
-   const selector=link.getAttribute('href');
-   if(!selector || selector==='#')return;
-   const target=document.querySelector(selector);
-   if(target){
-    event.preventDefault();
-    target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
-   }
-  });
- });
+  /* Smooth scrolling; falls back to normal scrolling if the CDN fails */
+  if (!reduced && window.Lenis) {
+    new window.Lenis({
+      autoRaf: true,
+      anchors: true,
+      prevent: () => document.body.matches('.locked, .modal-open')
+    });
+  }
 })();
 </script>
 {% endblock %}

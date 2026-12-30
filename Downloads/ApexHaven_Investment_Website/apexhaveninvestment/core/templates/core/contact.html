@@ -1,1 +1,36 @@
-{% extends "core/base.html" %}{% block title %}Contact | ApexHaven Investment{% endblock %}{% block content %}<section class="page-hero"><div class="container"><div class="kicker">We’re here to help</div><h1>Let’s talk property.</h1><p>Share a little about what you’re looking for. Our team will get back to you.</p></div></section><section class="section"><div class="container contact-grid"><div><div class="kicker">Get in touch</div><h2>A conversation is a good place to start.</h2><p class="section-intro">Tell us about your property plans, questions or investment interests.</p><p><b>Email</b><br>info@apexhaveninvestment.co.ke</p><p><b>Location</b><br>Nairobi, Kenya</p><p><b>Phone</b><br>+254 [Company Phone]</p></div><form method="post" class="contact-form">{% csrf_token %}<input class="form-control" name="name" required placeholder="Your full name"><input class="form-control" type="email" name="email" required placeholder="Email address"><input class="form-control" name="phone" placeholder="Phone number"><input class="form-control" name="interest" value="{{ request.GET.interest }}" placeholder="Property or service of interest"><textarea class="form-control" name="message" required placeholder="How can we help?"></textarea><button class="btn">SEND ENQUIRY ↗</button></form></div></section>{% endblock %}
+{% extends "core/base.html" %}
+{% block title %}Contact | ApexHaven Investment{% endblock %}
+{% block extra_css %}{% include "core/theme.html" %}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+ <div class="container reveal">
+  <div class="kicker">We’re here to help</div>
+  <h1>Let’s talk property.</h1>
+  <p>Share a little about what you’re looking for. Our team will get back to you.</p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container two">
+  <div class="reveal">
+   <div class="kicker">Get in touch</div>
+   <h2>A conversation is a good place to start.</h2>
+   <p class="section-intro">Tell us about your property plans, questions or investment interests.</p>
+   <div class="detail-line"><b>Email</b><br><a href="mailto:info@apexhaveninvestment.co.ke">info@apexhaveninvestment.co.ke</a></div>
+   <div class="detail-line"><b>Location</b><br>Nairobi, Kenya</div>
+   {% if company_phone %}<div class="detail-line"><b>Phone</b><br><a href="tel:{{ company_phone }}">{{ company_phone }}</a></div>{% endif %}
+  </div>
+
+  <form method="post" class="panel reveal" style="display:grid;gap:1rem">
+   {% csrf_token %}
+   <input class="form-control" name="name" required placeholder="Your full name" aria-label="Your full name" autocomplete="name">
+   <input class="form-control" type="email" name="email" required placeholder="Email address" aria-label="Email address" autocomplete="email">
+   <input class="form-control" type="tel" name="phone" placeholder="Phone number" aria-label="Phone number" autocomplete="tel">
+   <input class="form-control" name="interest" value="{{ request.GET.interest }}" placeholder="Property or service of interest" aria-label="Property or service of interest">
+   <textarea class="form-control" name="message" rows="5" required placeholder="How can we help?" aria-label="Message"></textarea>
+   <button class="btn" type="submit">Send enquiry ↗</button>
+  </form>
+ </div>
+</section>
+{% endblock %}

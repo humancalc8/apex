@@ -1,1 +1,80 @@
-{% extends "core/base.html" %}{% block title %}Properties | ApexHaven Investment{% endblock %}{% block content %}<section class="page-hero"><div class="container"><div class="kicker">The collection</div><h1>Explore properties.</h1><p>Find a home, land or investment opportunity that aligns with your plans.</p></div></section><section class="section"><div class="container"><form class="filters" method="get"><input name="q" value="{{ q }}" placeholder="Search location or property"><select name="category"><option value="">All property types</option>{% for value,label in categories %}<option value="{{ value }}">{{ label }}</option>{% endfor %}<option>Apartment</option><option>House</option><option>Land</option><option>Commercial</option></select><select name="status"><option value="">Any status</option><option>For Sale</option><option>For Rent</option><option>Off Plan</option></select><button class="btn">FIND PROPERTY</button></form><div class="property-grid">{% for item in properties %}<article class="property-card"><div class="property-image"><span class="status">{{ item.status }}</span></div><div class="property-body"><h3>{{ item.title }}</h3><div class="location">⌖ {{ item.location }}</div><div class="property-meta"><span>{{ item.category }}</span><span>{{ item.area }}</span></div><div class="property-foot"><span class="price">{% if item.price %}KES {{ item.price|floatformat:0 }}{% else %}Price on request{% endif %}</span><a class="text-link" href="{% url 'property_detail' item.slug %}">DETAILS ↗</a></div></div></article>{% empty %}<div class="empty" style="grid-column:1/-1">No matching properties at the moment. Contact us and we’ll help you find the right fit.</div>{% endfor %}</div></div></section>{% endblock %}
+{% extends "core/base.html" %}
+{% load static %}
+{% block title %}Properties | ApexHaven Investment{% endblock %}
+{% block extra_css %}
+{% include "core/theme.html" %}
+<style>
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:.8rem;margin-bottom:2.5rem}
+.filters .btn{margin:0}
+.property-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.8rem}
+.property-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line)}
+.property-image{position:relative;aspect-ratio:4/3;overflow:hidden}
+.property-image img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.property-card:hover img{transform:scale(1.05)}
+.status{position:absolute;top:1rem;left:1rem;padding:.3rem .7rem;background:var(--deep);color:var(--gold-light);font-size:.72rem}
+.property-body{display:flex;flex:1;flex-direction:column;gap:.6rem;padding:1.3rem}
+.property-meta,.property-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem}
+.property-foot{margin-top:auto;padding-top:.9rem;border-top:1px solid var(--line)}
+.text-link{font-size:.75rem;font-weight:600}
+@media(max-width:800px){.filters{grid-template-columns:1fr 1fr}.filters input,.filters .btn{grid-column:1/-1}}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+ <div class="container reveal">
+  <div class="kicker">The collection</div>
+  <h1>Explore properties.</h1>
+  <p>Find a home, land or investment opportunity that aligns with your plans.</p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container">
+  <form class="filters" method="get">
+   <input name="q" value="{{ q }}" placeholder="Search location or property" aria-label="Search">
+   <select name="category" aria-label="Property type">
+    <option value="">All property types</option>
+    {% for value,label in categories %}
+     <option value="{{ value }}" {% if request.GET.category == value %}selected{% endif %}>{{ label }}</option>
+    {% empty %}
+     <option value="apartment" {% if request.GET.category == "apartment" %}selected{% endif %}>Apartment</option>
+     <option value="house" {% if request.GET.category == "house" %}selected{% endif %}>House</option>
+     <option value="villa" {% if request.GET.category == "villa" %}selected{% endif %}>Villa</option>
+     <option value="land" {% if request.GET.category == "land" %}selected{% endif %}>Land</option>
+     <option value="commercial" {% if request.GET.category == "commercial" %}selected{% endif %}>Commercial</option>
+    {% endfor %}
+   </select>
+   <select name="status" aria-label="Status">
+    <option value="">Any status</option>
+    <option value="sale" {% if request.GET.status == "sale" %}selected{% endif %}>For Sale</option>
+    <option value="rent" {% if request.GET.status == "rent" %}selected{% endif %}>For Rent</option>
+    <option {% if request.GET.status == "Off Plan" %}selected{% endif %}>Off Plan</option>
+   </select>
+   <button class="btn" type="submit">Find property</button>
+  </form>
+
+  <div class="property-grid">
+   {% for item in properties %}
+    <article class="property-card reveal">
+     <div class="property-image">
+      <img src="{% if item.image_url %}{{ item.image_url }}{% else %}{% static 'core/images/villa2.png' %}{% endif %}" alt="{{ item.title }}" loading="lazy">
+      <span class="status">{{ item.status }}</span>
+     </div>
+     <div class="property-body">
+      <h3>{{ item.title }}</h3>
+      <div>{{ item.location }}</div>
+      <div class="property-meta"><span>{{ item.category }}</span><span>{{ item.area|default_if_none:"" }}</span></div>
+      <div class="property-foot">
+       <span class="price">{% if item.price %}KES {{ item.price|floatformat:"0g" }}{% else %}Price on request{% endif %}</span>
+       <a class="text-link" href="{% url 'property_detail' item.slug %}">View details ↗</a>
+      </div>
+     </div>
+    </article>
+   {% empty %}
+    <div class="panel" style="grid-column:1/-1">No matching properties at the moment. <a href="{% url 'contact' %}">Contact us</a> and we’ll help you find the right fit.</div>
+   {% endfor %}
+  </div>
+ </div>
+</section>
+{% endblock %}
